@@ -166,3 +166,46 @@ assert.match(
 console.log(
   "PASS: sermon study validation, timestamp bounds, duplicate bookmarks and backup roundtrip.",
 );
+const { findMessages } = await import("../src/message-search.js");
+const searchable = [
+  {
+    id: "1",
+    title: "Ìfẹ́",
+    speaker: "Pastor A",
+    created: 1,
+    duration: 20,
+    chunks: 1,
+    status: "saved",
+    segments: [{ text: "Hope for today" }],
+    study: {
+      ...emptyStudy(),
+      actions: "Read John",
+      bookmarks: [{ label: "Opening prayer" }],
+    },
+  },
+  {
+    id: "2",
+    title: "Peace",
+    speaker: "Pastor B",
+    created: 2,
+    duration: 10,
+    chunks: 0,
+    status: "interrupted",
+    document: "Grace",
+  },
+];
+assert.equal(findMessages(searchable, "ife hope")[0].id, "1");
+assert.equal(findMessages(searchable, "opening prayer")[0].id, "1");
+assert.equal(findMessages(searchable, "read john", "study")[0].id, "1");
+assert.equal(findMessages(searchable, "", "interrupted")[0].id, "2");
+assert.equal(findMessages(searchable, "", "audio").length, 1);
+assert.equal(findMessages(searchable, "", "all", "oldest")[0].id, "1");
+assert.equal(findMessages(searchable, "", "all", "longest")[0].id, "1");
+assert.equal(findMessages(searchable, "absent").length, 0);
+assert.deepEqual(
+  searchable.map((m) => m.id),
+  ["1", "2"],
+);
+console.log(
+  "PASS: local message search, accent folding, bookmarks, study/audio/status filters and sorting without mutation.",
+);

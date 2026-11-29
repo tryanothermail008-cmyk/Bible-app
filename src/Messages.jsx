@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useMemo } from "react";
 import {
   Mic,
   Square,
@@ -20,12 +20,16 @@ import {
   formatTranscript,
   downloadBlob,
 } from "./message-store";
+import { findMessages } from "./message-search";
 import SermonStudy from "./SermonStudy";
 import { useConnectivity } from "./offline";
 const SpeechRecognition =
   window.SpeechRecognition || window.webkitSpeechRecognition;
 export default function Messages({ visible, onRecordingChange }) {
   const online = useConnectivity();
+  const [messageQuery, setMessageQuery] = useState(""),
+    [messageFilter, setMessageFilter] = useState("all"),
+    [messageOrder, setMessageOrder] = useState("newest");
   const [messages, setMessages] = useState([]),
     [selected, setSelected] = useState(null),
     [title, setTitle] = useState(""),
@@ -44,6 +48,10 @@ export default function Messages({ visible, onRecordingChange }) {
     [busy, setBusy] = useState(false),
     [storage, setStorage] = useState(null),
     [liveSegments, setLiveSegments] = useState([]);
+  const matchingMessages = useMemo(
+    () => findMessages(messages, messageQuery, messageFilter, messageOrder),
+    [messages, messageQuery, messageFilter, messageOrder],
+  );
   const player = useRef(null),
     studyDirty = useRef(false);
   const recorder = useRef(null),
@@ -655,12 +663,65 @@ export default function Messages({ visible, onRecordingChange }) {
             <h2>
               Your recordings <small>{messages.length}</small>
             </h2>
+            <div className="message-search-tools">
+              <label htmlFor="message-search">Search saved messages</label>
+              <input
+                id="message-search"
+                type="search"
+                maxLength={300}
+                value={messageQuery}
+                onChange={(e) => setMessageQuery(e.target.value)}
+                placeholder="Title, speaker, transcript or study notes"
+              />
+              <label htmlFor="message-filter">Show messages</label>
+              <select
+                id="message-filter"
+                value={messageFilter}
+                onChange={(e) => setMessageFilter(e.target.value)}
+              >
+                <option value="all">All messages</option>
+                <option value="audio">With saved audio</option>
+                <option value="study">With study notes</option>
+                <option value="interrupted">Interrupted recordings</option>
+              </select>
+              <label htmlFor="message-order">Sort messages</label>
+              <select
+                id="message-order"
+                value={messageOrder}
+                onChange={(e) => setMessageOrder(e.target.value)}
+              >
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="title">Title A–Z</option>
+                <option value="longest">Longest first</option>
+              </select>
+              <p className="small-print" role="status">
+                {matchingMessages.length} of {messages.length} messages ·
+                searches saved text on this device
+              </p>
+              {(messageQuery || messageFilter !== "all") && (
+                <button
+                  className="outline"
+                  onClick={() => {
+                    setMessageQuery("");
+                    setMessageFilter("all");
+                  }}
+                >
+                  Clear message filters
+                </button>
+              )}
+            </div>
             {!messages.length ? (
               <p className="small-print">
                 Saved messages will appear here. No account needed.
               </p>
+            ) : !matchingMessages.length ? (
+              <p>
+                No saved messages match. Try fewer words or clear the filters.
+                Audio itself is not searched.
+              </p>
             ) : (
-              messages.map((m) => (
+              matchingMessages.map((m) => (
                 <article
                   key={m.id}
                   className={

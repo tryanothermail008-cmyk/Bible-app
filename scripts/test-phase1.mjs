@@ -253,6 +253,20 @@ await restore
   .locator(".mobile-nav")
   .getByRole("button", { name: "Messages", exact: true })
   .click();
+await restore
+  .getByLabel("Search saved messages", { exact: true })
+  .fill("opening");
+await restore
+  .getByLabel("Show messages", { exact: true })
+  .selectOption("study");
+assert.equal(await restore.locator(".recording-item").count(), 1);
+await restore
+  .getByLabel("Search saved messages", { exact: true })
+  .fill("no-such-phrase");
+await restore.getByText("No saved messages match.", { exact: false }).waitFor();
+await restore
+  .getByRole("button", { name: "Clear message filters", exact: true })
+  .click();
 await restore.locator(".recording-item").getByRole("button").first().click();
 assert.equal(
   await restore.getByLabel("Personal summary", { exact: true }).inputValue(),

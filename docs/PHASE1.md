@@ -1,6 +1,6 @@
 # Phase 1: local study and portable backups
 
-Implemented in the workspace on 29 November 2026; not yet deployed. This is the first user-approved phase, not completion of the entire roadmap.
+Implemented and deployed on 29 November 2026. This is the first user-approved phase, not completion of the entire roadmap.
 
 ## Use the new features
 

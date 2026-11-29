@@ -27,13 +27,17 @@ After a complete first online download, the core Bible/journal features and loca
 
 Production builds now version the offline cache using the bundle contents. Save recordings and close old app windows to activate a downloaded update. First-time downloads, missing-file repair and external links still need internet. Offline does not mean unlimited/permanent device storage.
 
+## Saved-message search
+
+Search device-local titles, speakers, transcripts, study notes and bookmark labels, with accent-insensitive matching. Filter for saved audio, study notes or interrupted recordings; sort by date, title or duration. Audio itself is not searched.
+
 ## Sermon study workspace
 
 Saved messages now include personal study fields, timestamped bookmarks, playback jumps and separate Markdown study-note export. Saved study data is included in portable backups. See [the sermon workspace guide](docs/SERMON-WORKSPACE.md). On-device saved-audio transcription is still pending model/runtime validation.
 
 ## Study and portable backups
 
-Passage aliases/ranges, side-by-side translation comparison, tagged study notebooks, verse-by-verse read-aloud controls and manual JSON backup/restore are implemented. See [Phase 1 guide and remaining roadmap](docs/PHASE1.md) for limits and verification. These workspace changes have not yet been deployed to production.
+Passage aliases/ranges, side-by-side translation comparison, tagged study notebooks, verse-by-verse read-aloud controls and manual JSON backup/restore are implemented. See [Phase 1 guide and remaining roadmap](docs/PHASE1.md) for limits and verification. The completed offline/study release was deployed to https://abide-bible-seven.vercel.app on 29 November 2026.
 
 ## Run
 

@@ -25,3 +25,5 @@
 .sermon-bookmarks li { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
 .sermon-bookmarks span { flex: 1; overflow-wrap: anywhere; min-width: 0; }
 .sermon-study .document-tools { flex-wrap: wrap; }
+.message-search-tools { display: grid; gap: 8px; margin: 16px 0; }
+.message-search-tools input, .message-search-tools select { width: 100%; min-width: 0; }

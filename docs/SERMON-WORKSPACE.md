@@ -1,6 +1,6 @@
 # Sermon workspace — phase 2 increment
 
-Implemented 29 November 2026 in the working branch; not deployed.
+Implemented and deployed 29 November 2026.
 
 ## Use
 
@@ -11,6 +11,10 @@ Add a bookmark with a label and a time in seconds, or load audio and use its cur
 Notes are stored with the recording in IndexedDB. Switching messages or starting a recording warns about unsaved study edits. A browser-close warning is requested, but mobile browsers do not guarantee it. Save frequently. Deleting the recording deletes its study notes. Export study notes as Markdown independently; portable JSON backups also include saved study fields and bookmarks. Existing-ID merge rules apply: imports do not overwrite existing messages or their study notes.
 
 Limits: 30,000 characters per study field, 500 bookmarks per message, 200 characters per bookmark label. Timestamps must fall within the recording's saved duration. Transcript-only backup restoration retains bookmarks but cannot restore absent audio.
+
+## Saved-message discovery
+
+The library searches titles, speakers, saved transcript text, original recognition phrases, study fields and bookmark labels. Every query word must match somewhere in the saved text; case and accents are ignored. Filters select messages with audio, study content or interrupted status. Sort by newest, oldest, title or longest duration. Search is local, works offline and does not transcribe or search audio. Unsaved text is not indexed until saved. Filtering does not close the currently selected editor.
 
 ## Verification
 
