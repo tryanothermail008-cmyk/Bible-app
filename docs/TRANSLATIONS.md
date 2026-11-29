@@ -2,6 +2,8 @@
 
 Updated 29 November 2026.
 
+**Beblia review:** Candidate XML files were found for six unavailable editions, but publisher redistribution permission remains unverified. See [the pinned-source audit](INSTALLATION-AND-BEBLIA.md). These candidates are linked in the catalog, not installed.
+
 ## Confirmed requirements
 
 The user requested NKJV, KJV, MESSAGE, THE WORD, GOODNEWS, AMPLIFIED, YORUBA, NLT, God's word and easy to read. They clarified:

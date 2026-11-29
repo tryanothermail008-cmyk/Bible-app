@@ -20,9 +20,12 @@ import {
   formatTranscript,
   downloadBlob,
 } from "./message-store";
+import SermonStudy from "./SermonStudy";
+import { useConnectivity } from "./offline";
 const SpeechRecognition =
   window.SpeechRecognition || window.webkitSpeechRecognition;
 export default function Messages({ visible, onRecordingChange }) {
+  const online = useConnectivity();
   const [messages, setMessages] = useState([]),
     [selected, setSelected] = useState(null),
     [title, setTitle] = useState(""),
@@ -41,6 +44,8 @@ export default function Messages({ visible, onRecordingChange }) {
     [busy, setBusy] = useState(false),
     [storage, setStorage] = useState(null),
     [liveSegments, setLiveSegments] = useState([]);
+  const player = useRef(null),
+    studyDirty = useRef(false);
   const recorder = useRef(null),
     stream = useRef(null),
     recognition = useRef(null),
@@ -170,7 +175,18 @@ export default function Messages({ visible, onRecordingChange }) {
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [active, dirty]);
+  useEffect(() => {
+    if (!online) {
+      setTranscribe(false);
+      stopRecognition();
+      if (recording.current)
+        setSpeechNotice(
+          "Connection lost. Live transcription stopped; audio recording continues locally. Review the saved audio for missing words.",
+        );
+    }
+  }, [online]);
   function startRecognition() {
+    if (!navigator.onLine) return;
     if (!SpeechRecognition || !recognitionEnabled.current || paused.current)
       return;
     const sr = new SpeechRecognition();
@@ -229,8 +245,10 @@ export default function Messages({ visible, onRecordingChange }) {
   }
   async function start() {
     if (
-      dirty &&
-      !confirm("Discard unsaved transcript edits and start a new recording?")
+      (dirty || studyDirty.current) &&
+      !confirm(
+        "Discard unsaved transcript or study edits and start a new recording?",
+      )
     )
       return;
     if (!consent) {
@@ -347,10 +365,10 @@ export default function Messages({ visible, onRecordingChange }) {
       };
       rec.start(10000);
       setStatus("recording");
-      recognitionEnabled.current = transcribe;
+      recognitionEnabled.current = transcribe && navigator.onLine;
       getWake();
       navigator.storage?.persist?.().catch(() => {});
-      if (transcribe) startRecognition();
+      if (recognitionEnabled.current) startRecognition();
       else
         setSpeechNotice(
           "Audio only. Enable live transcription before your next recording, or paste/edit a transcript after saving.",
@@ -392,7 +410,11 @@ export default function Messages({ visible, onRecordingChange }) {
     }
   }
   async function select(message) {
-    if (dirty && !confirm("Discard unsaved transcript edits?")) return;
+    if (
+      (dirty || studyDirty.current) &&
+      !confirm("Discard unsaved transcript or study edits?")
+    )
+      return;
     setSelected(message);
     setDraft(message.document || formatTranscript(message));
     setDirty(false);
@@ -565,7 +587,7 @@ export default function Messages({ visible, onRecordingChange }) {
               <input
                 type="checkbox"
                 checked={transcribe}
-                disabled={active || !SpeechRecognition}
+                disabled={active || !SpeechRecognition || !online}
                 onChange={(e) => setTranscribe(e.target.checked)}
               />
               Enable live transcription
@@ -577,6 +599,13 @@ export default function Messages({ visible, onRecordingChange }) {
               Saved audio is not uploaded by Abide. Automatic transcription of
               existing recordings is not connected.
             </p>
+            {!online && (
+              <p className="message-alert" role="status">
+                Offline mode: audio recording is available. Automatic live
+                transcription is disabled; you can edit or paste a transcript
+                later.
+              </p>
+            )}
             <div className="recording-clock" aria-label="Recording duration">
               {clock(elapsed)}
             </div>
@@ -727,7 +756,21 @@ export default function Messages({ visible, onRecordingChange }) {
                   <Download size={16} /> Download audio
                 </button>
               </div>
-              {audio && <audio controls src={audio} />}
+              {audio && <audio ref={player} controls src={audio} />}
+              <SermonStudy
+                key={selected.id}
+                message={selected}
+                player={player}
+                onDirty={(value) => {
+                  studyDirty.current = value;
+                }}
+                save={async (study) => {
+                  const next = { ...selected, study };
+                  await saveMessage(next);
+                  setSelected(next);
+                  await refresh();
+                }}
+              />
               <label htmlFor="transcript">
                 Formatted transcript (editable Markdown)
                 {dirty ? " · Unsaved edits" : ""}
@@ -831,7 +874,7 @@ export default function Messages({ visible, onRecordingChange }) {
             </div>
           )}
           <p className="small-print storage-warning">
-            Stored in this browser, not backed up or encrypted by Abide.
+            Stored in this browser, not automatically backed up or encrypted.
             Clearing site data removes recordings. Installed and browser copies
             may not share storage on every mobile platform. Large recordings
             need a desktop browser’s streaming download option.
