@@ -1,0 +1,25 @@
+{
+  "name": "abide-bible",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test:browser": "node scripts/test-app.mjs",
+    "test:data": "node scripts/test-data.mjs",
+    "test:messages": "node scripts/test-messages.mjs",
+    "test:translations": "node scripts/test-translations.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0",
+    "@sparticuz/chromium": "^158.0.0",
+    "vite": "^6.0.0"
+  }
+}

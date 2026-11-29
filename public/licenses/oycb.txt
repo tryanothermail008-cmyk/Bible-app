@@ -1,0 +1,30 @@
+OPEN YORUBA CONTEMPORARY BIBLE — ABIDE TEXT ADAPTATION
+
+Original work:
+Biblica® ní oore ọ̀fẹ́ láti lo Bíbélì Mímọ́ ní Èdè Yorùbá Òde-Òní™
+Ẹ̀tọ́ àdàkọ © 2009, 2017 Biblica, Inc.
+Biblica® Open Yoruba Contemporary Bible™
+Copyright © 2009, 2017 by Biblica, Inc.
+
+“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.
+
+The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.
+Official source: https://www.open.bible/bibles/biblica-open-yoruba-contemporary-bible-2017
+Official distribution and terms: https://ebible.org/Scriptures/details.php?id=yor
+
+LICENSE
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+License: https://creativecommons.org/licenses/by-sa/4.0/
+Legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+This Bible text and Abide's adaptation of the Bible data are distributed under that same license. You may share and adapt the data, including commercially, subject to attribution, change notices, ShareAlike and the other license conditions. No endorsement by Biblica is implied.
+
+CHANGES FOR ABIDE
+The original text was obtained through an openly accessible JSON snapshot of AO Lab's yor_bib/eBible data, then converted to book/chapter/verse arrays. Book names, verse numbering and diacritics were retained. Headings, footnotes and note markers were omitted; poem/words-of-Jesus styling was flattened to text; spaces/line breaks were inserted between structured text segments. Missing verse numbers remain empty slots, explicitly shown as unavailable, not filled with another translation. The derived display title omits the Biblica trademark. This is the Open Yoruba Contemporary Bible edition (OYCB), not a claim of exact identity with every separately distributed YCB edition.
+
+JSON snapshot: https://github.com/OlacodesLA/yoruba_bible_json/tree/709ff520b3a2ac758e557c57244be0eb1c4f5ad8/yoruba-bible
+Original API identified in that snapshot: https://bible.helloao.org/api/yor_bib/books.json
+Only the Bible data were reused, not the downloader application code.
+Adapter: scripts/import-open-translations.py in this repository.
+Bundled data: /oycb.json
+
+The original publisher's trademark conditions distinguish unmodified redistribution (keep the original mark intact) from adaptations (remove the mark from the adapted title and identify changes). The original-work credit above is retained for attribution, not used as branding for this adaptation.

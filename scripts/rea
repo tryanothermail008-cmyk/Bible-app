@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export PATH="$ROOT/.tools/node_modules/node/bin:$PATH"
+if [[ ! -x "$ROOT/.tools/node_modules/node/bin/node" || ! -d "$ROOT/rea/dist" ]]; then
+  echo 'Run ./scripts/install-rea.sh first.' >&2
+  exit 1
+fi
+exec node "$ROOT/rea/scripts/rea.mjs" "$@"
