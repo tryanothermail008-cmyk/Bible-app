@@ -136,9 +136,11 @@ export default function BackupPanel({ library, recordingActive }) {
               </li>
             </ul>
             <p className="small-print">
-              Merge keeps existing items with matching IDs or verse keys. Plan
-              progress keeps the furthest completed day. Existing recordings are
-              never overwritten. The app reloads after success.
+              An existing twice-through journey is kept in full; otherwise the
+              backup journey is imported. Merge keeps existing items with
+              matching IDs or verse keys. Plan progress keeps the furthest
+              completed day. Existing recordings are never overwritten. The app
+              reloads after success.
             </p>
             <label className="check-label">
               <input

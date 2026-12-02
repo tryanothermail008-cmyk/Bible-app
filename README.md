@@ -2,6 +2,10 @@
 
 A mobile-friendly, local-first Bible app built with React and Vite. Includes ASV, KJV and Open Yoruba Contemporary Bible (OYCB), chapter navigation, full-text search, edition-specific saved verses/highlights/reflections, three Scripture reading plans, a prayer journal, adjustable font size, dark mode and device read-aloud.
 
+## Two readings in 365 days
+
+The new Today/Plans journey offers 364-day or six-day-week rhythms, word-balanced morning/afternoon/evening portions, separate round marks, text-derived quizzes, verse memory, daily reflection, calendar reminders and gentle catch-up. See [the journey guide](docs/TWICE-THROUGH-JOURNEY.md) for exact completion rules, tests and limits. This increment is not yet deployed.
+
 ## Bible translations
 
 Use the Bible toolbar's translation button to choose **ASV, KJV or OYCB**. All three contain 66 books and are bundled for offline reading. OYCB is the openly licensed contemporary Yoruba edition, explicitly distinguished from the separately distributed YCB edition. Yoruba search supports input without tone marks.

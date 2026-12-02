@@ -25,6 +25,7 @@ import {
   Mic,
 } from "lucide-react";
 import "./style.css";
+import BibleJourney from "./BibleJourney";
 import Messages from "./Messages";
 import InstallApp from "./InstallApp";
 import OfflineStatus from "./OfflineStatus";
@@ -414,6 +415,13 @@ function App() {
                     <Sun size={16} /> A moment for your soul
                   </span>
                 </div>
+                <BibleJourney
+                  library={library}
+                  onRead={(b, c, id) => {
+                    setTranslationId(id);
+                    open(b, c);
+                  }}
+                />
                 <section className="verse-hero">
                   <div className="hero-landscape">
                     <div className="sun-disc" />
@@ -712,6 +720,14 @@ function App() {
                 <p className="intro">
                   Simple Scripture journeys for every season of life.
                 </p>
+                <BibleJourney
+                  library={library}
+                  onRead={(b, c, id) => {
+                    setTranslationId(id);
+                    open(b, c);
+                  }}
+                />
+                <h2>Optional shorter journeys</h2>
                 <div className="plan-grid">
                   {plans.map((p) => {
                     const day = progress[p.id],

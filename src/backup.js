@@ -1,3 +1,4 @@
+import { validJourney } from "./journey.js";
 import { validStudy } from "./sermon.js";
 import {
   listMessages,
@@ -14,6 +15,7 @@ const keys = [
   "settings",
   "translation",
   "position",
+  "journey",
 ];
 function fail() {
   throw Error(
@@ -96,6 +98,12 @@ export function validateBackup(input, library) {
   )
     fail();
   const d = input.data;
+  if (
+    d.journey !== undefined &&
+    d.journey !== null &&
+    !validJourney(d.journey, library.asv)
+  )
+    fail();
   if (Object.keys(d).some((k) => !keys.includes(k))) fail();
   if (d.saved !== undefined) {
     if (!object(d.saved) || Object.keys(d.saved).length > 10000) fail();
@@ -269,6 +277,7 @@ export async function restoreBackup(validated, preferences) {
     writes = {};
   const current = (key) =>
     JSON.parse(localStorage.getItem("abide-" + key) || "null");
+  if (data.journey && !current("journey")) writes.journey = data.journey;
   if (data.saved) writes.saved = { ...data.saved, ...(current("saved") || {}) };
   if (data.plans) {
     writes.plans = { ...(current("plans") || {}) };

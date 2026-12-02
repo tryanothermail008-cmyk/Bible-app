@@ -27,3 +27,24 @@
 .sermon-study .document-tools { flex-wrap: wrap; }
 .message-search-tools { display: grid; gap: 8px; margin: 16px 0; }
 .message-search-tools input, .message-search-tools select { width: 100%; min-width: 0; }
+
+.bible-journey { padding: clamp(16px, 3vw, 28px); margin: 24px 0; border: 1px solid var(--line, #d8d4c9); border-radius: 20px; background: var(--paper); color: inherit; }
+.bible-journey h2 { margin: 10px 0; }
+.bible-journey p { line-height: 1.6; }
+.bible-journey label { display: grid; gap: 8px; margin: 12px 0; }
+.bible-journey input, .bible-journey select, .bible-journey textarea { max-width: 100%; min-width: 0; width: 100%; }
+.bible-journey textarea { min-height: 95px; }
+.journey-setup, .journey-portions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.journey-setup button { grid-column: 1 / -1; justify-self: start; }
+.journey-stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0; }
+.bible-journey progress { width: 100%; accent-color: #48634b; }
+.journey-portions article { border: 1px solid #c7cdbc; padding: 14px; border-radius: 12px; }
+.journey-chapter { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #b8c3b633; padding: 6px 0; }
+.journey-chapter label { display: flex; align-items: center; flex-shrink: 0; }
+.journey-chapter input { width: auto; }
+.bible-journey details { padding: 14px 0; border-bottom: 1px solid #b8c3b655; }
+.bible-journey summary { cursor: pointer; font-weight: 600; }
+.bible-journey blockquote { line-height: 1.8; margin: 16px 0; }
+@media (max-width: 800px) { .journey-setup, .journey-portions { grid-template-columns: 1fr; } }
+
+.bible-journey input:not([type=checkbox]), .bible-journey select { background: var(--paper); color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 10px; }

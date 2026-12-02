@@ -63,7 +63,9 @@ This is a public-source outline, not an exhaustive platform-by-platform test. No
 | Complete Bible reading | Available | ASV, KJV and OYCB open Yoruba edition; 66 books each; remembered book/chapter and translation; see [translation status](TRANSLATIONS.md) |
 | Bible search | Available, basic | Text/phrase and passage aliases/ranges; first 60 text matches |
 | Bookmarks/highlights/reflections | Available | Single highlight color; stored in this browser |
-| Scripture reading plans | Available, basic | Three plans; manual progress |
+| Twice-through Bible journey | Implemented, pending release | 2,378 chapter marks, word-balanced portions, 364/312-day rhythms, catch-up and calendar export; [guide](TWICE-THROUGH-JOURNEY.md) |
+| Text-derived practice and reflection | Implemented, pending release | Missing-word quizzes, progressive verse memory, daily journal and book milestones |
+| Short Scripture reading plans | Available | Three optional plans; manual progress |
 | Prayer journal | Available, basic | Create, answered toggle, delete |
 | Theme and typography | Available | Light/dark and reader font-size slider |
 | Device read-aloud | Available where supported | Synthetic device voice, verse highlighting, pause/resume, speed and sleep timer; not narrated audio |

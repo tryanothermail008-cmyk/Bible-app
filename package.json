@@ -14,7 +14,8 @@
     "test:install": "node scripts/test-install.mjs",
     "test:offline": "node scripts/test-offline.mjs",
     "test:unit": "node scripts/test-phase1-unit.mjs",
-    "test:phase1": "node scripts/test-phase1.mjs"
+    "test:phase1": "node scripts/test-phase1.mjs",
+    "test:journey": "node scripts/test-journey.mjs && node scripts/test-journey-browser.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
