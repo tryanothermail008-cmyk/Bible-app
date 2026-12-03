@@ -1,0 +1,96 @@
+import { chromium } from "@playwright/test";
+import binary from "@sparticuz/chromium";
+import { inflate } from "../node_modules/@sparticuz/chromium/build/lambdafs.js";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+await inflate(
+  new URL(
+    "../node_modules/@sparticuz/chromium/bin/al2023.tar.br",
+    import.meta.url,
+  ).pathname,
+);
+process.env.LD_LIBRARY_PATH = join(tmpdir(), "al2023", "lib");
+const browser = await chromium.launch({
+  executablePath: await binary.executablePath(),
+  args: binary.args,
+  headless: true,
+});
+const { hymns, searchHymns, concordance } = await import("../src/hymns.js");
+assert.equal(hymns.length, 6);
+assert.equal(searchHymns("Newton grace")[0].id, "amazing-grace");
+assert.equal(searchHymns("xyz").length, 0);
+const sample = [
+  {
+    name: "Test",
+    chapters: [["Love love beloved.", "Ìfẹ́ ni.", "Love is patient."]],
+  },
+];
+assert.equal(concordance(sample, "love").occurrences, 3);
+assert.equal(concordance(sample, "love").rows.length, 2);
+assert.equal(concordance(sample, "ife").occurrences, 1);
+assert.ok(concordance(sample, "two words").invalid);
+try {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    acceptDownloads: true,
+  });
+  const page = await context.newPage(),
+    errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("http://localhost:4173");
+  await page
+    .getByTestId("offline-state")
+    .getByText("Offline reading ready", { exact: true })
+    .waitFor();
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await context.setOffline(true);
+  await page
+    .locator(".mobile-nav")
+    .getByRole("button", { name: "HYMN", exact: true })
+    .click();
+  await page.getByLabel("Search hymns", { exact: true }).fill("wretch");
+  await page
+    .getByRole("button", { name: "Amazing Grace", exact: false })
+    .click();
+  assert.match(await page.locator(".hymn-text").innerText(), /John Newton/);
+  const event = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download hymn text" }).click();
+  const file = await event;
+  assert.match(await readFile(await file.path(), "utf8"), /Amazing grace/);
+  await page.getByRole("button", { name: "Concordance", exact: true }).click();
+  await page.getByLabel("Concordance word", { exact: true }).fill("grace");
+  await page.getByRole("button", { name: "Find word occurrences" }).click();
+  assert.ok((await page.locator(".concordance-result").count()) > 0);
+  await page.getByRole("button", { name: "Next results", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Previous results", exact: true })
+    .click();
+  await page.locator(".concordance-result button").first().click();
+  assert.equal(await page.locator(".passage-selected").count(), 1);
+  await page
+    .locator(".mobile-nav")
+    .getByRole("button", { name: "HYMN", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Documentary", exact: true }).click();
+  await page.getByLabel("Search documentary resources").fill("Jesus");
+  assert.equal(await page.locator(".hymn-text").count(), 1);
+  assert.equal(
+    await page
+      .getByRole("link", { name: "Open publisher website (online)" })
+      .getAttribute("href"),
+    "https://www.pbs.org/wgbh/frontline/documentary/showsreligion/",
+  );
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  assert.deepEqual(errors, []);
+  console.log(
+    "PASS: hymn search/download, whole-word counts, Yoruba folding, offline mobile library, concordance pagination/verse navigation and documentary filtering.",
+  );
+} finally {
+  await browser.close();
+}

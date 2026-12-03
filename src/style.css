@@ -48,3 +48,12 @@
 @media (max-width: 800px) { .journey-setup, .journey-portions { grid-template-columns: 1fr; } }
 
 .bible-journey input:not([type=checkbox]), .bible-journey select { background: var(--paper); color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 10px; }
+.study-library label { display:block; margin:16px 0 8px; }
+.study-library input,.study-library select { max-width:100%; width:100%; padding:12px; border:1px solid var(--line); border-radius:6px; color:inherit; background:var(--paper); }
+.study-library form button { margin-top:16px; }
+.hymn-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.hymn-list button { display:flex; flex-direction:column; text-align:left; align-items:flex-start; }
+.hymn-text { margin:24px 0; padding:24px; border:1px solid var(--line); background:var(--paper); border-radius:12px; }
+.hymn-text>div p { white-space:pre-line; font-family:Georgia,serif; line-height:1.7; }
+.concordance-result { border-bottom:1px solid var(--line); padding:12px 0; }
+@media(max-width:800px){.hymn-list {grid-template-columns:1fr}.mobile-nav{overflow-x:auto;justify-content:flex-start}.mobile-nav button{flex:0 0 58px;min-width:58px}}

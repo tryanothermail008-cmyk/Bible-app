@@ -6,6 +6,10 @@ A mobile-friendly, local-first Bible app built with React and Vite. Includes ASV
 
 The new Today/Plans journey offers 364-day or six-day-week rhythms, word-balanced morning/afternoon/evening portions, separate round marks, text-derived quizzes, verse memory, daily reflection, calendar reminders and gentle catch-up. See [the journey guide](docs/TWICE-THROUGH-JOURNEY.md) for exact completion rules, tests and limits. This increment is not yet deployed.
 
+## HYMN and study resources
+
+The HYMN navigation entry adds a searchable six-hymn public-domain text collection, an offline translation-word concordance and a publisher-linked documentary/video guide. This is a starter collection, not all Christian hymns. See [sources, scope and tests](docs/HYMN-AND-STUDY-LIBRARY.md). This increment is pending deployment.
+
 ## Bible translations
 
 Use the Bible toolbar's translation button to choose **ASV, KJV or OYCB**. All three contain 66 books and are bundled for offline reading. OYCB is the openly licensed contemporary Yoruba edition, explicitly distinguished from the separately distributed YCB edition. Yoruba search supports input without tone marks.

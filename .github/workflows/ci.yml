@@ -33,3 +33,4 @@ jobs:
           npm run test:messages
           npm run test:phase1
           npm run test:journey
+          npm run test:study

@@ -25,6 +25,7 @@ import {
   Mic,
 } from "lucide-react";
 import "./style.css";
+import StudyLibrary from "./StudyLibrary";
 import BibleJourney from "./BibleJourney";
 import Messages from "./Messages";
 import InstallApp from "./InstallApp";
@@ -82,6 +83,7 @@ const nav = [
   ["Saved", Bookmark],
   ["Prayer", Heart],
   ["Messages", Mic],
+  ["HYMN", Leaf],
 ];
 function App() {
   const [recordingActive, setRecordingActive] = useState(false);
@@ -712,6 +714,15 @@ function App() {
                   </small>
                 </div>
               </>
+            )}
+            {tab === "HYMN" && (
+              <StudyLibrary
+                library={library}
+                onRead={(b, c, id, focus) => {
+                  setTranslationId(id);
+                  open(b, c, focus);
+                }}
+              />
             )}
             {tab === "Plans" && (
               <>
