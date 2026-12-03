@@ -16,7 +16,8 @@
     "test:unit": "node scripts/test-phase1-unit.mjs",
     "test:phase1": "node scripts/test-phase1.mjs",
     "test:journey": "node scripts/test-journey.mjs && node scripts/test-journey-browser.mjs",
-    "test:study": "node scripts/test-study-library.mjs"
+    "test:study": "node scripts/test-study-library.mjs",
+    "test:personal": "node scripts/test-personal-library.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

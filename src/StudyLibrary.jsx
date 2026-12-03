@@ -1,3 +1,4 @@
+import PersonalLibrary from "./PersonalLibrary";
 import React, { useMemo, useState } from "react";
 import { hymns, searchHymns, concordance, fold } from "./hymns";
 import { downloadBlob } from "./message-store";
@@ -52,16 +53,18 @@ export default function StudyLibrary({ library, onRead }) {
         videos do not mark chapters read.
       </p>
       <div className="document-tools">
-        {["HYMN", "Concordance", "Documentary"].map((name) => (
-          <button
-            className="outline"
-            aria-pressed={view === name}
-            key={name}
-            onClick={() => setView(name)}
-          >
-            {name}
-          </button>
-        ))}
+        {["HYMN", "Personal library", "Concordance", "Documentary"].map(
+          (name) => (
+            <button
+              className="outline"
+              aria-pressed={view === name}
+              key={name}
+              onClick={() => setView(name)}
+            >
+              {name}
+            </button>
+          ),
+        )}
       </div>
       {view === "HYMN" && (
         <>
@@ -297,6 +300,7 @@ export default function StudyLibrary({ library, onRead }) {
           )}
         </>
       )}
+      {view === "Personal library" && <PersonalLibrary />}
       {view === "Documentary" && (
         <>
           <h2>Bible documentary & video guide</h2>

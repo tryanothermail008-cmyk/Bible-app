@@ -34,3 +34,4 @@ jobs:
           npm run test:phase1
           npm run test:journey
           npm run test:study
+          npm run test:personal

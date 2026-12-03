@@ -57,3 +57,4 @@
 .hymn-text>div p { white-space:pre-line; font-family:Georgia,serif; line-height:1.7; }
 .concordance-result { border-bottom:1px solid var(--line); padding:12px 0; }
 @media(max-width:800px){.hymn-list {grid-template-columns:1fr}.mobile-nav{overflow-x:auto;justify-content:flex-start}.mobile-nav button{flex:0 0 58px;min-width:58px}}
+.personal-text {white-space:pre-wrap;overflow-wrap:anywhere;font-family:Georgia,serif;font-size:20px;line-height:1.8}
