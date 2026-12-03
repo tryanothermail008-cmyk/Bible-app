@@ -83,7 +83,7 @@ const nav = [
   ["Saved", Bookmark],
   ["Prayer", Heart],
   ["Messages", Mic],
-  ["HYMN", Leaf],
+  ["Apps", Leaf],
 ];
 function App() {
   const [recordingActive, setRecordingActive] = useState(false);
@@ -715,7 +715,7 @@ function App() {
                 </div>
               </>
             )}
-            {tab === "HYMN" && (
+            {tab === "Apps" && (
               <StudyLibrary
                 library={library}
                 onRead={(b, c, id, focus) => {

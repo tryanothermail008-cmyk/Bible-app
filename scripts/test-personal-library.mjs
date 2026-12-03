@@ -61,7 +61,7 @@ try {
   await context.setOffline(true);
   await page
     .locator(".mobile-nav")
-    .getByRole("button", { name: "HYMN", exact: true })
+    .getByRole("button", { name: "Apps", exact: true })
     .click();
   await page
     .getByRole("button", { name: "Personal library", exact: true })
@@ -119,7 +119,7 @@ try {
   await page.reload();
   await page
     .locator(".mobile-nav")
-    .getByRole("button", { name: "HYMN", exact: true })
+    .getByRole("button", { name: "Apps", exact: true })
     .click();
   await page
     .getByRole("button", { name: "Personal library", exact: true })

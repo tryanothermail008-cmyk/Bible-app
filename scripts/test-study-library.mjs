@@ -18,7 +18,13 @@ const browser = await chromium.launch({
   headless: true,
 });
 const { hymns, searchHymns, concordance } = await import("../src/hymns.js");
-assert.equal(hymns.length, 6);
+assert.equal(hymns.length, 62);
+assert.equal(new Set(hymns.map((h) => h.id)).size, 62);
+for (const h of hymns) {
+  assert.ok(h.lyrics.startsWith("Verse 1"));
+  assert.ok(!h.lyrics.includes("Scripture References (KJV)"));
+  assert.ok(!h.lyrics.includes("History\n"));
+}
 assert.equal(searchHymns("Newton grace")[0].id, "amazing-grace");
 assert.equal(searchHymns("xyz").length, 0);
 const sample = [
@@ -48,7 +54,7 @@ try {
   await context.setOffline(true);
   await page
     .locator(".mobile-nav")
-    .getByRole("button", { name: "HYMN", exact: true })
+    .getByRole("button", { name: "Apps", exact: true })
     .click();
   await page.getByLabel("Search hymns", { exact: true }).fill("wretch");
   await page
@@ -71,7 +77,7 @@ try {
   assert.equal(await page.locator(".passage-selected").count(), 1);
   await page
     .locator(".mobile-nav")
-    .getByRole("button", { name: "HYMN", exact: true })
+    .getByRole("button", { name: "Apps", exact: true })
     .click();
   await page.getByRole("button", { name: "Documentary", exact: true }).click();
   await page.getByLabel("Search documentary resources").fill("Jesus");
@@ -87,6 +93,29 @@ try {
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   );
+  await page.getByRole("button", { name: "HYMN", exact: true }).click();
+  await page.getByLabel("Search hymns", { exact: true }).fill("");
+  assert.equal(await page.locator(".hymn-list button").count(), 62);
+  await page.getByLabel("Search hymns", { exact: true }).fill("Old Rugged");
+  await page
+    .getByRole("button", { name: "The Old Rugged Cross", exact: false })
+    .click();
+  assert.match(
+    await page.locator(".hymn-text").innerText(),
+    /old rugged cross/i,
+  );
+  await page.getByRole("button", { name: "Commentary", exact: true }).click();
+  await page.getByLabel("Search commentary", { exact: true }).fill("grace");
+  assert.equal(await page.locator(".hymn-text").count(), 1);
+  await page
+    .getByRole("button", {
+      name: "Read passage: Ephesians 2:1–10",
+      exact: true,
+    })
+    .click();
+  await page
+    .getByRole("heading", { name: "Ephesians 2", exact: true })
+    .waitFor();
   assert.deepEqual(errors, []);
   console.log(
     "PASS: hymn search/download, whole-word counts, Yoruba folding, offline mobile library, concordance pagination/verse navigation and documentary filtering.",

@@ -6,7 +6,7 @@ The user selected device-local importing rather than publishing the supplied boo
 
 1. Download the separately delivered `abide-personal-library.json` file to your device.
 2. Open the deployed Abide site directly, not in an embedded preview. Save active recordings and close old tabs to receive the update.
-3. Choose **HYMN → Personal library → Import personal library file** and select that JSON.
+3. Choose **Apps → Personal library → Import personal library file** and select that JSON.
 4. Choose **All imported hymns**, **Amplified Bible — supplied PDF** or **NKJV — supplied PDF**. Search locally; open a result. Bible entries also support PDF page jumps and previous/next pages.
 5. Wait for offline readiness before relying on disconnected use. Import once per browser/device.
 

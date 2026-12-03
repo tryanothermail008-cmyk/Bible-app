@@ -1,3 +1,5 @@
+> Superseded scope: see [Public Apps](PUBLIC-APPS.md). The current catalog has 62 uploaded hymn texts and public commentary; the six-hymn description below records the initial release.
+
 # HYMN, concordance and documentary guide
 
 ## Delivered scope

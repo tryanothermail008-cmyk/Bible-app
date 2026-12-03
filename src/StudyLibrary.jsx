@@ -1,3 +1,4 @@
+import Commentary from "./Commentary";
 import PersonalLibrary from "./PersonalLibrary";
 import React, { useMemo, useState } from "react";
 import { hymns, searchHymns, concordance, fold } from "./hymns";
@@ -47,32 +48,42 @@ export default function StudyLibrary({ library, onRead }) {
   return (
     <section className="study-library">
       <div className="eyebrow">SING. EXPLORE. RETURN TO THE WORD.</div>
-      <h1>HYMN & Bible study</h1>
+      <h1>Apps</h1>
+      <p>
+        Public study tools: HYMN, Concordance and Commentary. No sign-in or
+        personal-library import required. Your Amplified/NKJV copies remain
+        separate in Personal library.
+      </p>
       <p>
         Choose one small study activity alongside your daily portion. Hymns and
         videos do not mark chapters read.
       </p>
       <div className="document-tools">
-        {["HYMN", "Personal library", "Concordance", "Documentary"].map(
-          (name) => (
-            <button
-              className="outline"
-              aria-pressed={view === name}
-              key={name}
-              onClick={() => setView(name)}
-            >
-              {name}
-            </button>
-          ),
-        )}
+        {[
+          "HYMN",
+          "Concordance",
+          "Commentary",
+          "Documentary",
+          "Personal library",
+        ].map((name) => (
+          <button
+            className="outline"
+            aria-pressed={view === name}
+            key={name}
+            onClick={() => setView(name)}
+          >
+            {name}
+          </button>
+        ))}
       </div>
       {view === "HYMN" && (
         <>
           <h2>HYMN</h2>
           <p>
-            {hymns.length} curated English hymn texts, searchable offline. This
-            starter collection is not all Christian hymns. Versions and stanza
-            selections differ between hymnals.
+            All {hymns.length} hymns from your supplied hymnbook, publicly
+            searchable and readable here without importing. This is that
+            collection, not every Christian hymn. Text variants and stanza
+            selections are preserved from the upload.
           </p>
           <label htmlFor="hymn-search">Search hymns</label>
           <input
@@ -131,12 +142,19 @@ export default function StudyLibrary({ library, onRead }) {
                   <p key={i}>{stanza}</p>
                 ))}
               </div>
-              <button
-                className="primary"
-                onClick={() => onRead(hymn.b, hymn.c, "asv")}
-              >
-                Read alongside: {hymn.reference}
-              </button>
+              {Number.isInteger(hymn.b) ? (
+                <button
+                  className="primary"
+                  onClick={() => onRead(hymn.b, hymn.c, "asv")}
+                >
+                  Read alongside: {hymn.reference}
+                </button>
+              ) : (
+                <p>
+                  Source reference: {hymn.reference} (not in the bundled 66-book
+                  Bible).
+                </p>
+              )}
               <p className="small-print">
                 Suggested thematic passage, not a claim that every line quotes
                 Scripture. Reflect: what does this hymn help you notice in the
@@ -148,7 +166,7 @@ export default function StudyLibrary({ library, onRead }) {
                   downloadBlob(
                     new Blob(
                       [
-                        `${hymn.title}\n${hymn.author}\n\n${hymn.lyrics}\n\nText source: ${hymn.source}\nHistorical public-domain text variant. No music or recording included.`,
+                        `${hymn.title}\n${hymn.author}\n\n${hymn.lyrics}\n\nText source: ${hymn.source}\nText variant from the user-supplied hymnbook. No music or recording included.`,
                       ],
                       { type: "text/plain;charset=utf-8" },
                     ),
@@ -166,9 +184,11 @@ export default function StudyLibrary({ library, onRead }) {
             </article>
           )}
           <p className="small-print">
-            Historical public-domain words only. Modern arrangements, recordings
-            and revised lyrics may carry separate rights. No recordings or sheet
-            music are bundled.
+            Lyrics transcribed from the user-supplied hymnbook for public
+            inclusion at the owner’s request. Its history prose is not included.
+            Source public-domain labels are not a worldwide rights guarantee;
+            translations and modern arrangements may have separate rights. No
+            recordings or sheet music are bundled.
           </p>
           <a
             href="https://hymnary.org/"
@@ -179,6 +199,7 @@ export default function StudyLibrary({ library, onRead }) {
           </a>
         </>
       )}
+      {view === "Commentary" && <Commentary onRead={onRead} />}
       {view === "Concordance" && (
         <>
           <h2>Bible concordance</h2>

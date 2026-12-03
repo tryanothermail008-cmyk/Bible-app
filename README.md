@@ -6,9 +6,9 @@ A mobile-friendly, local-first Bible app built with React and Vite. Includes ASV
 
 The new Today/Plans journey offers 364-day or six-day-week rhythms, word-balanced morning/afternoon/evening portions, separate round marks, text-derived quizzes, verse memory, daily reflection, calendar reminders and gentle catch-up. See [the journey guide](docs/TWICE-THROUGH-JOURNEY.md) for exact completion rules, tests and limits. This increment is not yet deployed.
 
-## HYMN and study resources
+## Public Apps tab
 
-The HYMN navigation entry adds a searchable six-hymn public-domain text collection, an offline translation-word concordance and a publisher-linked documentary/video guide. This is a starter collection, not all Christian hymns. See [sources, scope and tests](docs/HYMN-AND-STUDY-LIBRARY.md). This increment is pending deployment.
+**Apps → HYMN / Concordance / Commentary** is available to everyone without signing in or importing. HYMN contains all 62 lyric texts from the supplied hymnbook. Commentary contains six labeled introductory editorial notes. Documentary links and the separate device-local Personal library are also under Apps. See [scope, content boundaries and verification](docs/PUBLIC-APPS.md).
 
 ## Bible translations
 
