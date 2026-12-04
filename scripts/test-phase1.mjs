@@ -184,6 +184,61 @@ assert.equal(archive.data.notebooks.length, 1);
 assert.equal(archive.messages.length, 1);
 assert.ok(archive.messages[0].audio.length > 0);
 assert.ok(archive.messages[0].metadata.bytes > 0);
+await page.getByLabel("Encrypt backup with a password").check();
+await page
+  .getByLabel("Backup password (at least 12 characters)", { exact: true })
+  .fill("private backup test passphrase");
+await page
+  .getByLabel("Confirm backup password", { exact: true })
+  .fill("private backup test passphrase");
+const protectedDownload = page.waitForEvent("download");
+await page
+  .getByRole("button", { name: "Download backup", exact: true })
+  .click();
+const protectedBytes = await readFile(await (await protectedDownload).path());
+assert.equal(JSON.parse(protectedBytes).app, "abide-encrypted-backup");
+assert.ok(!protectedBytes.toString().includes("Backup transcript"));
+await page
+  .getByLabel("Choose Abide backup file")
+  .setInputFiles({
+    name: "encrypted.json",
+    mimeType: "application/json",
+    buffer: protectedBytes,
+  });
+await page.getByText("This backup is encrypted.", { exact: false }).waitFor();
+await page
+  .getByLabel("Password for encrypted backup", { exact: true })
+  .fill("incorrect passphrase here");
+await page
+  .getByRole("button", {
+    name: "Inspect / unlock selected backup",
+    exact: true,
+  })
+  .click();
+await page.getByText("Could not unlock backup:", { exact: false }).waitFor();
+assert.equal(
+  await page.getByRole("button", { name: "Merge backup", exact: true }).count(),
+  0,
+);
+await page
+  .getByLabel("Password for encrypted backup", { exact: true })
+  .fill("private backup test passphrase");
+await page
+  .getByRole("button", {
+    name: "Inspect / unlock selected backup",
+    exact: true,
+  })
+  .click();
+await page
+  .getByRole("heading", { name: "Review before restoring", exact: true })
+  .waitFor();
+assert.equal(
+  await page
+    .getByLabel("Password for encrypted backup", { exact: true })
+    .inputValue(),
+  "",
+);
+
 await page.getByLabel("Choose Abide backup file").setInputFiles({
   name: "bad.json",
   mimeType: "application/json",

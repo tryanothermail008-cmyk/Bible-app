@@ -22,3 +22,9 @@ The user authorised all suggestions. This is a staged implementation, not a clai
 
 ## Constraints and release gates
 Private AMP/NKJV remain page-based until verse mapping is validated. Commentary must retain source/type labels. No promise of unlimited recording. App lock does not encrypt bundled material. Reference content requires provenance and licensing review. ASR needs supported hardware and model licence review. Every phase needs focused automated tests and relevant real-device testing. Public deployment is separate from private packaging; no private assets may be deployed.
+
+## Second increment: encrypted backup files
+- Added optional password-encrypted export and authenticated unlock before review/merge; plain JSON remains supported.
+- Added crypto tests to CI and browser export/wrong-password/unlock checks.
+- Scope excludes personal-library JSON, device-storage encryption and app lock. See ENCRYPTED-BACKUPS.md.
+- Audit confirmed parallel Bible comparison, linked/tagged notebooks and audio+transcript backup already exist and are covered by test:phase1. Future work should improve these, not duplicate them.
