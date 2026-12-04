@@ -11,3 +11,6 @@
 .env
 .env.*
 !.env.example
+
+# User-supplied copyrighted PDFs and raw conversion output (never deploy)
+/private-imports/

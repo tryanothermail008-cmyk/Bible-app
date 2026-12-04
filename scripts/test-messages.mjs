@@ -52,6 +52,7 @@ await page
   .getByRole("heading", { name: "A little closer, every day." })
   .waitFor();
 await page.getByRole("button", { name: "Install Abide", exact: true }).click();
+await page.getByLabel("Instructions for", { exact: true }).selectOption("ios");
 await page
   .getByRole("heading", { name: "iPhone & iPad", exact: true })
   .waitFor();

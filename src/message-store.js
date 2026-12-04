@@ -82,6 +82,19 @@ export function deleteMessage(id) {
     };
   });
 }
+// A restore adds only non-conflicting records in one IndexedDB transaction.
+export function restoreMessageRecords(records) {
+  return transaction(["messages", "chunks"], "readwrite", (tx) => {
+    for (const record of records) {
+      tx.objectStore("messages").add(record.metadata);
+      record.chunks.forEach((blob, index) =>
+        tx
+          .objectStore("chunks")
+          .add({ messageId: record.metadata.id, index, blob }),
+      );
+    }
+  });
+}
 export function clock(seconds) {
   const n = Math.max(0, Math.floor(seconds || 0));
   return `${Math.floor(n / 3600)

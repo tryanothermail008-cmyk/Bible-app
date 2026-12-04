@@ -1,0 +1,11 @@
+# Password-encrypted backups
+
+Saved → Back up & restore → Encrypt backup with a password. Choose a unique passphrase of at least 12 characters and confirm it. Save the downloaded JSON privately and keep the password separately. Verify the file using Restore's inspect/unlock flow before relying on it. No password recovery exists.
+
+Import supports existing plain JSON and the version-1 encrypted envelope. Encrypted files require the password, then Inspect / unlock selected backup. Authentication and normal backup schema validation both succeed before a review/merge is offered. Inspection never writes restored data. Wrong passwords or modified ciphertext produce the same failure. Password fields clear after export and successful unlock; no password/key is stored in localStorage. The decrypted review stays in memory until closed/restored.
+
+Uses browser Web Crypto AES-256-GCM (128-bit authentication tag), fresh 12-byte IV and 16-byte salt, and PBKDF2-HMAC-SHA256 with 600,000 iterations. Format identity is additional authenticated data; unsupported parameters are rejected rather than used to control computation. Random salt/IV are public metadata, not secrets. Requires a secure context and Web Crypto; no insecure fallback. This is not an independently audited security product.
+
+Limits remain 40 MiB unencrypted backup content and 20 MiB audio. Encrypted JSON is allowed up to 56 MiB to cover base64 overhead. Export is in memory, not streaming; large backups may be expensive on low-memory phones. Personal-library documents are still separate exports and are NOT included/encrypted by this option. Plain exports remain available for backwards compatibility. Encryption does not protect local browser storage, a compromised device, passwords held by the user, or private text embedded in an installer.
+
+Tests: npm run test:crypto checks roundtrip/Unicode/randomness, wrong password, tampering, malformed input and fixed KDF bounds. npm run test:phase1 checks encrypted browser export/unlock and failed-password rejection, plus existing plain backup restore including audio. Unit suite retains backup schema validations. Real-device performance and third-party security review remain pending.

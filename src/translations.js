@@ -1,3 +1,12 @@
+const bebliaRevision = "61622da8959f66266a977e50effd9534e9093384";
+const bebliaFiles = {
+  nkjv: "EnglishNKJBible.xml",
+  amp: "EnglishAmplifiedBible.xml",
+  gnt: "EnglishGNTBible.xml",
+  gw: "EnglishGWBible.xml",
+  nlt: "EnglishNLTBible.xml",
+  erv: "EnglishERVBible.xml",
+};
 export const translations = [
   {
     id: "asv",
@@ -68,7 +77,23 @@ export const translations = [
       "Your “THE WORD” and “God’s word” requests refer to this single translation.",
   },
   { id: "erv", code: "ERV", name: "Easy-to-Read Version", language: "English" },
-];
+].map((t) => {
+  if (bebliaFiles[t.id])
+    return {
+      ...t,
+      source: `https://github.com/Beblia/Holy-Bible-XML-Format/blob/${bebliaRevision}/${bebliaFiles[t.id]}`,
+      details:
+        (t.details ? t.details + " " : "") +
+        "Beblia XML candidate found and reviewed. Its repository permission statement does not establish publisher authorization for full-text redistribution. Text remains unavailable pending rights verification.",
+    };
+  if (t.id === "msg")
+    return {
+      ...t,
+      details:
+        "No clearly named Message/MSG file was found in the reviewed Beblia snapshot. Full-text distribution permission is also unverified.",
+    };
+  return t;
+});
 export function getTranslation(id) {
   return (
     translations.find((t) => t.id === id && t.available) || translations[0]
