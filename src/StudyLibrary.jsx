@@ -1,3 +1,4 @@
+import LocalSearch from "./LocalSearch";
 import { loadHymnPreferences } from "./hymn-preferences";
 import Commentary from "./Commentary";
 import PersonalLibrary from "./PersonalLibrary";
@@ -131,6 +132,7 @@ export default function StudyLibrary({ library, onRead }) {
       <div className="document-tools">
         {[
           "HYMN",
+          "Search everything",
           "Concordance",
           "Commentary",
           "Documentary",
@@ -415,6 +417,9 @@ export default function StudyLibrary({ library, onRead }) {
             </>
           )}
         </>
+      )}
+      {view === "Search everything" && (
+        <LocalSearch library={library} onRead={onRead} />
       )}
       {view === "Commentary" && <Commentary onRead={onRead} />}
       {view === "Concordance" && (

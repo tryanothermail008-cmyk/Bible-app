@@ -77,3 +77,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
 }
+.local-search-results { display:grid; gap:12px; margin:16px 0; }
+.local-search-results button { display:flex; flex-direction:column; align-items:flex-start; text-align:left; gap:6px; overflow-wrap:anywhere; }
+.local-search-reader { max-width:760px; margin:24px auto; }
+.search-full-text { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.8; font-size:20px; margin:20px 0; }

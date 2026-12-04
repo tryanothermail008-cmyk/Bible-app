@@ -28,3 +28,11 @@ Private AMP/NKJV remain page-based until verse mapping is validated. Commentary 
 - Added crypto tests to CI and browser export/wrong-password/unlock checks.
 - Scope excludes personal-library JSON, device-storage encryption and app lock. See ENCRYPTED-BACKUPS.md.
 - Audit confirmed parallel Bible comparison, linked/tagged notebooks and audio+transcript backup already exist and are covered by test:phase1. Future work should improve these, not duplicate them.
+
+## Third increment: unified local search
+- Apps → Search everything covers selected Bible edition, hymns, commentary, saved verse notes, notebooks (including tags/folder), prayers, saved message transcripts and imported personal-library pages.
+- All-term, case/accent-insensitive substring matching; category and Bible-edition filters. Search uses saved content only, not unsaved drafts or audio inference.
+- Dedicated read-only result view, return-to-results focus, and chapter navigation for Bible-related results. Non-Bible results are read-only copies; edit in original sections.
+- Explicit submission, asynchronous batches/cancellation, first 200 results with an explicit truncation label, and 20 results per page. Category filters avoid loading unrelated IndexedDB stores. All-category ordering is Bible first, so use category filters to find less common source types when capped.
+- No persistent search index or network service; results live only in component memory. Large private libraries load into memory for searching; low-memory-device benchmarking is still pending. Rerun search after edits/imports to refresh results.
+- Tests: test:search covers all source adapters, filters, Unicode folding, result caps and cancellation; test:study exercises offline mobile search, reader and return focus. Build and general browser regressions pass locally.

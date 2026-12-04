@@ -18,7 +18,8 @@
     "test:journey": "node scripts/test-journey.mjs && node scripts/test-journey-browser.mjs",
     "test:study": "node scripts/test-study-library.mjs",
     "test:personal": "node scripts/test-personal-library.mjs",
-    "test:crypto": "node scripts/test-backup-crypto.mjs"
+    "test:crypto": "node scripts/test-backup-crypto.mjs",
+    "test:search": "node scripts/test-local-search.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

@@ -63,6 +63,41 @@ try {
     .locator(".mobile-nav")
     .getByRole("button", { name: "Apps", exact: true })
     .click();
+  await page
+    .getByRole("button", { name: "Search everything", exact: true })
+    .click();
+  await page
+    .getByLabel("Search all local content", { exact: true })
+    .fill("wretch");
+  await page
+    .getByLabel("Search category", { exact: true })
+    .selectOption("Hymns");
+  await page
+    .getByRole("button", { name: "Search this device", exact: true })
+    .click();
+  await page
+    .locator(".local-search-results button")
+    .filter({ hasText: "Amazing Grace" })
+    .click();
+  assert.match(await page.locator(".search-full-text").innerText(), /wretch/);
+  assert.equal(await page.locator(".local-search-results").count(), 0);
+  await page
+    .getByRole("button", { name: "Back to search results", exact: false })
+    .click();
+  assert.equal(
+    await page
+      .getByLabel("Search all local content", { exact: true })
+      .inputValue(),
+    "wretch",
+  );
+  assert.equal(
+    await page
+      .locator(".local-search-results button")
+      .first()
+      .evaluate((el) => el === document.activeElement),
+    true,
+  );
+  await page.getByRole("button", { name: "HYMN", exact: true }).click();
   await page.getByLabel("Search hymns", { exact: true }).fill("wretch");
   await page
     .getByRole("button", { name: "Amazing Grace", exact: false })
