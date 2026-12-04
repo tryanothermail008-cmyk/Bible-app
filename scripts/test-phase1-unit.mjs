@@ -209,3 +209,10 @@ assert.deepEqual(
 console.log(
   "PASS: local message search, accent folding, bookmarks, study/audio/status filters and sorting without mutation.",
 );
+
+const {comfortSettings, validComfortSettings} = await import('../src/reading-comfort.js');
+assert.equal(comfortSettings({}).font,'serif');
+assert.equal(validComfortSettings({}),true);
+assert.equal(validComfortSettings({font:'sans',spacing:2.2,width:'narrow',contrast:true}),true);
+for (const invalid of [{font:'bad'},{spacing:0},{width:'enormous'},{contrast:'yes'}]) assert.equal(validComfortSettings(invalid),false);
+console.log('PASS: reading comfort defaults and optional backup preference bounds.');

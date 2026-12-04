@@ -1,3 +1,4 @@
+import { readingFonts, comfortSettings } from "./reading-comfort";
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -89,6 +90,7 @@ function App() {
   const [recordingActive, setRecordingActive] = useState(false);
   const [passage, setPassage] = useState(null),
     [compare, setCompare] = useState(false),
+    [focusReading, setFocusReading] = useState(false),
     [showAudio, setShowAudio] = useState(false),
     [audioVerse, setAudioVerse] = useState(null),
     [savedView, setSavedView] = useState("verses"),
@@ -295,10 +297,52 @@ function App() {
         }
     } catch {}
   }
+  useEffect(() => {
+    if (!focusReading || tab !== "Bible" || modal) return;
+    document.querySelector(".focus-controls button")?.focus();
+    const escape = (event) => {
+      if (event.key === "Escape" && !modal) setFocusReading(false);
+    };
+    window.addEventListener("keydown", escape, true);
+    return () => window.removeEventListener("keydown", escape, true);
+  }, [focusReading, tab, modal]);
   const activePlan = plans.find((p) => progress[p.id] !== undefined),
     currentPlan = activePlan || plans[0];
   return (
-    <div className={settings.dark ? "app dark" : "app"}>
+    <div
+      className={`${settings.dark ? "app dark" : "app"} ${comfortSettings(settings).contrast ? "higher-contrast" : ""} ${tab === "Bible" && focusReading ? "focus-reading" : ""}`}
+      style={{
+        "--reading-font": readingFonts[comfortSettings(settings).font],
+        "--reading-spacing": comfortSettings(settings).spacing,
+        "--reading-width": {
+          narrow: "620px",
+          standard: "820px",
+          wide: "1100px",
+        }[comfortSettings(settings).width],
+        "--reading-size": `${settings.size}px`,
+      }}
+    >
+      {tab === "Bible" && focusReading && (
+        <div className="focus-controls">
+          <button className="outline" onClick={() => setFocusReading(false)}>
+            Exit focused reading
+          </button>
+          <button className="outline" onClick={() => setModal("settings")}>
+            Reading preferences
+          </button>
+          {recordingActive && (
+            <button
+              className="outline"
+              onClick={() => {
+                setFocusReading(false);
+                setTab("Messages");
+              }}
+            >
+              Return to active recording
+            </button>
+          )}
+        </div>
+      )}
       <aside>
         <a
           className="brand"
@@ -419,6 +463,20 @@ function App() {
                     <Sun size={16} /> A moment for your soul
                   </span>
                 </div>
+                <section
+                  className="daily-shortcuts"
+                  aria-label="Daily shortcuts"
+                >
+                  <button className="primary" onClick={() => open(bi, ci)}>
+                    Continue reading · {bible[bi].name} {ci + 1}
+                  </button>
+                  <button className="outline" onClick={() => setTab("Apps")}>
+                    Hymns & study tools
+                  </button>
+                  <button className="outline" onClick={() => setTab("Prayer")}>
+                    Prayer journal
+                  </button>
+                </section>
                 <BibleJourney
                   library={library}
                   onRead={(b, c, id) => {
@@ -574,6 +632,14 @@ function App() {
                     Aa
                   </button>
                 </div>
+                {!focusReading && (
+                  <button
+                    className="outline"
+                    onClick={() => setFocusReading(true)}
+                  >
+                    Focus on reading
+                  </button>
+                )}
                 <PassageJump bible={bible} onJump={jump} />
                 <div className="reader-toolbar">
                   <select
@@ -1168,7 +1234,66 @@ function App() {
                   />
                   {settings.size}px
                 </label>
-                <p style={{ fontSize: settings.size, fontFamily: "Georgia" }}>
+                <label htmlFor="reading-font">Reading font</label>
+                <select
+                  id="reading-font"
+                  value={comfortSettings(settings).font}
+                  onChange={(e) =>
+                    setSettings({ ...settings, font: e.target.value })
+                  }
+                >
+                  <option value="serif">Classic serif</option>
+                  <option value="sans">Simple sans serif</option>
+                  <option value="system">Device font</option>
+                </select>
+                <label htmlFor="reading-spacing">Line spacing</label>
+                <select
+                  id="reading-spacing"
+                  value={comfortSettings(settings).spacing}
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      spacing: Number(e.target.value),
+                    })
+                  }
+                >
+                  <option value={1.5}>Compact</option>
+                  <option value={1.85}>Comfortable</option>
+                  <option value={2.2}>Spacious</option>
+                </select>
+                <label htmlFor="reading-width">Reading width</label>
+                <select
+                  id="reading-width"
+                  value={comfortSettings(settings).width}
+                  onChange={(e) =>
+                    setSettings({ ...settings, width: e.target.value })
+                  }
+                >
+                  <option value="narrow">Narrow</option>
+                  <option value="standard">Standard</option>
+                  <option value="wide">Wide</option>
+                </select>
+                <label className="check-label">
+                  <input
+                    type="checkbox"
+                    checked={comfortSettings(settings).contrast}
+                    onChange={(e) =>
+                      setSettings({ ...settings, contrast: e.target.checked })
+                    }
+                  />{" "}
+                  Higher contrast
+                </label>
+                <p>
+                  Font and spacing apply to Bible, hymn and search-result
+                  reading. Width is a maximum; small screens remain fluid.
+                </p>
+                <p
+                  style={{
+                    fontSize: settings.size,
+                    fontFamily: readingFonts[comfortSettings(settings).font],
+                    lineHeight: comfortSettings(settings).spacing,
+                  }}
+                >
                   Your word is a lamp to my feet.
                 </p>
                 <button
@@ -1192,8 +1317,8 @@ function App() {
                   Choose Bible translation
                 </button>
                 <p>
-                  Check Offline readiness above for a verified download status
-                  and offline limitations.
+                  Open Bible or Apps to check Offline readiness and download
+                  limitations. The home screen keeps these status labels hidden.
                 </p>
                 <small>
                   Notes and prayers live on this device. Clearing browser data

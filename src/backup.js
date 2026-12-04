@@ -1,3 +1,4 @@
+import { validComfortSettings } from "./reading-comfort.js";
 import { validHymnPreferences } from "./hymn-preferences.js";
 import { validJourney } from "./journey.js";
 import { validStudy } from "./sermon.js";
@@ -192,7 +193,8 @@ export function validateBackup(input, library) {
     d.settings !== undefined &&
     (!object(d.settings) ||
       !integer(d.settings.size, 16, 32) ||
-      typeof d.settings.dark !== "boolean")
+      typeof d.settings.dark !== "boolean" ||
+      !validComfortSettings(d.settings))
   )
     fail();
   let bytes = 0;

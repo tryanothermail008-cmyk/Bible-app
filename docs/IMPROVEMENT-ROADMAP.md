@@ -36,3 +36,12 @@ Private AMP/NKJV remain page-based until verse mapping is validated. Commentary 
 - Explicit submission, asynchronous batches/cancellation, first 200 results with an explicit truncation label, and 20 results per page. Category filters avoid loading unrelated IndexedDB stores. All-category ordering is Bible first, so use category filters to find less common source types when capped.
 - No persistent search index or network service; results live only in component memory. Large private libraries load into memory for searching; low-memory-device benchmarking is still pending. Rerun search after edits/imports to refresh results.
 - Tests: test:search covers all source adapters, filters, Unicode folding, result caps and cancellation; test:study exercises offline mobile search, reader and return focus. Build and general browser regressions pass locally.
+
+## Fourth increment: reading comfort and daily shortcuts
+- Reading preferences now offer classic serif, sans-serif or device font; compact/comfortable/spacious line spacing; narrow/standard/wide maximum width; and higher contrast in light/dark appearance.
+- Font/spacing apply to Bible verses (including comparison), hymn lyrics and search-result text. Hymn size remains controlled by its existing slider. Width controls cap the reading area rather than overflowing phones. This is not a full-app WCAG contrast certification.
+- Focused Bible reading hides the surrounding navigation and status strip; sticky exit/preferences controls remain available, including access to an active recording. Escape exits focus when no modal is open. Focus mode is session-only, not a persisted preference.
+- Home now has compact continue-reading, study-tools and prayer shortcuts before the existing journey. Existing dashboard content remains; full home customisation is pending.
+- Mobile parallel reading stacks translations at widths below 600px with per-verse edition labels.
+- Comfort fields persist in existing settings and are validated/restored through backups; old backups without these optional fields use defaults.
+- Tests cover controls/persistence/computed verse spacing/focus navigation, malformed preference bounds, general browser regression and existing parallel-reading/backup flows. Real-device accessibility review remains pending.

@@ -76,6 +76,9 @@ export function CompareReader({ library, primary, b, c }) {
             [second, z],
           ].map(([id, verses]) => (
             <p key={id} lang={getTranslation(id).speech}>
+              <span className="compare-mobile-label">
+                {getTranslation(id).code}{" "}
+              </span>
               <sup>{v + 1}</sup>
               {verseText(verses[v])}
             </p>
