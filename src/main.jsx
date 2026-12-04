@@ -381,7 +381,9 @@ function App() {
             <span className="avatar">Y</span>
           </div>
         </header>
-        <OfflineStatus />
+        <div hidden={tab === "Today"}>
+          <OfflineStatus />
+        </div>
         {error ? (
           <div className="empty">
             {error}
