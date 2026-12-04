@@ -20,6 +20,7 @@ jobs:
       - run: npm run test:unit
       - run: npm run test:crypto
       - run: npm run test:search
+      - run: npm run test:devotional
       - run: npm run build
       - name: Browser regression suites
         shell: bash

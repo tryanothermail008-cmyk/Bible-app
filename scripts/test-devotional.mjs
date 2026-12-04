@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {composeDevotional} from '../src/devotional.js';
+const library={asv:[{name:'Genesis',chapters:[['First verse','Second verse']]}]};
+const input={title:'Morning',reference:'Genesis 1:1-2',edition:'asv',reflection:'My thoughts',prayer:'My prayer'};
+const note=composeDevotional(input,library);
+assert.match(note.body,/First verse/);assert.match(note.body,/Second verse/);assert.equal(note.link.v,0);assert.equal(note.folder,'Devotional sessions');
+assert.throws(()=>composeDevotional({...input,title:''},library),/title/);
+assert.throws(()=>composeDevotional({...input,edition:'private'},library),/edition/);
+assert.throws(()=>composeDevotional({...input,reference:'Genesis 99'},library));
+assert.throws(()=>composeDevotional({...input,prayer:'a'.repeat(8001)},library),/8,000/);
+console.log('PASS: devotional composition, reference linking and size/edition validation.');

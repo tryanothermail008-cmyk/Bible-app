@@ -98,6 +98,21 @@ try {
     true,
   );
   await page.getByRole("button", { name: "HYMN", exact: true }).click();
+  await page.getByRole("button",{name:"Devotional builder",exact:true}).click();
+  await page.getByLabel("Session title",{exact:true}).fill("Quiet morning session");
+  await page.getByLabel("My devotional reflection",{exact:true}).fill("A private reflection for today");
+  await page.getByRole("button",{name:"Preview devotional",exact:true}).click();
+  await page.getByRole("button",{name:"Save session to notebooks",exact:true}).click();
+  await page.getByRole("button",{name:"Session saved",exact:true}).waitFor();
+  const sessions = await page.evaluate(()=>JSON.parse(localStorage.getItem('abide-notebooks')));
+  assert.equal(sessions.at(-1).folder,"Devotional sessions");
+  assert.match(sessions.at(-1).body,/A private reflection for today/);
+  await page.getByRole("button",{name:"Search everything",exact:true}).click();
+  await page.getByLabel("Search all local content",{exact:true}).fill("Quiet morning session");
+  await page.getByLabel("Search category",{exact:true}).selectOption("Notebooks");
+  await page.getByRole("button",{name:"Search this device",exact:true}).click();
+  await page.locator(".local-search-results button").filter({hasText:"Quiet morning session"}).waitFor();
+  await page.getByRole("button",{name:"HYMN",exact:true}).click();
   await page.getByLabel("Search hymns", { exact: true }).fill("wretch");
   await page
     .getByRole("button", { name: "Amazing Grace", exact: false })

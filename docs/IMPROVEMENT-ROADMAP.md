@@ -52,3 +52,20 @@ Private AMP/NKJV remain page-based until verse mapping is validated. Commentary 
 - Separate commentary and personal resume buttons remember last entries on this device. Personal resume checks collection title/count/bounds; replacing an imported collection resets its saved position. This is an entry/page position, not a precise scroll offset or content hash.
 - Positions are validated in normal/encrypted backups and restored when “Also restore reading preferences and last position” is selected. Private texts remain separate exports.
 - Shared font/spacing/width preferences apply to these readers. Full supplied private-library test (62 hymns, two PDF books), synthetic import test, commentary navigation and validation tests pass.
+
+## Sixth increment: personal devotional sessions
+- Apps → Devotional builder assembles a validated ASV/KJV/OYCB passage (up to 100 verses), optional hymn, user-written reflection and prayer into a preview.
+- Save creates a normal linked notebook in “Devotional sessions”, so existing notebook editing, unified local search and plain/encrypted backups cover the saved session. No extra cloud store or generated advice. Saving a revised preview creates a new session; edit an existing notebook to update it in place.
+- Plain Markdown download is available. The draft is memory-only and warns to save before leaving. A saved preview cannot accidentally be saved twice without returning to edit.
+- Composition limits keep sessions within the established notebook backup schema. No reading progress is marked automatically.
+- Automated tests cover composition/validation and offline mobile create→save→search; existing notebook/backup regressions pass.
+
+## Remaining programme (not complete)
+- Complete multi-store backup including personal library, streaming large audio, recovery and encrypted personal-document export.
+- Memorisation with spaced review; richer recurring prayers/calendar reminders; weekly journey scheduling/time estimates/read-review-listen distinctions.
+- Multiple named worship sets, hymn number/first-line/author browsing, licensed hymn history.
+- Arbitrary document import and resource-pack management; licensed dictionaries/maps/book introductions/cross-references.
+- Recording interruption recovery, enhanced metadata, native sharing, optional offline ASR.
+- Customisable/simplified home, exact scroll restoration, fuller accessibility/security/performance review.
+- App lock with honest security boundaries; native installer compilation/signing/device testing and durable update verification.
+These are outstanding implementation tasks or explicit external release gates, not shipped features. The existence of a roadmap or build kit does not satisfy them.

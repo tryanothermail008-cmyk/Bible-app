@@ -99,3 +99,6 @@
 @media(max-width:600px) { .compare-mobile-label { display:block; font:600 12px Arial,sans-serif; color:var(--muted); margin-bottom:4px; } }
 .commentary-reader,.personal-reader { max-width:var(--reading-width); margin:24px auto; }
 .commentary-reader .personal-text,.personal-reader .personal-text { font-family:var(--reading-font); line-height:var(--reading-spacing); font-size:var(--reading-size); }
+.devotional-builder { max-width:var(--reading-width); margin:20px auto; }
+.devotional-builder label { display:block; margin:16px 0 8px; }
+.devotional-builder input,.devotional-builder select { width:100%; padding:12px; color:inherit; background:var(--paper); border:1px solid var(--line); border-radius:6px; }
