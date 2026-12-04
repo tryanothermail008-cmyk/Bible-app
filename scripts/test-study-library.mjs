@@ -51,8 +51,13 @@ try {
     .getByText("Offline reading ready", { exact: true })
     .waitFor({ state: "attached" });
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
-  assert.equal(await page.getByTestId('offline-state').isVisible(),false);
-  assert.equal(await page.getByRole('button',{name:'Offline readiness',exact:true}).isVisible(),false);
+  assert.equal(await page.getByTestId("offline-state").isVisible(), false);
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Offline readiness", exact: true })
+      .isVisible(),
+    false,
+  );
   await context.setOffline(true);
   await page
     .locator(".mobile-nav")
@@ -63,16 +68,43 @@ try {
     .getByRole("button", { name: "Amazing Grace", exact: false })
     .click();
   assert.match(await page.locator(".hymn-text").innerText(), /John Newton/);
-  assert.equal(await page.locator(".hymn-list").count(), 0);
-  assert.equal(
-    await page.getByLabel("Search hymns", { exact: true }).count(),
-    0,
-  );
   assert.equal(
     await page
       .getByRole("heading", { name: "Amazing Grace", exact: true })
       .evaluate((el) => el === document.activeElement),
     true,
+  );
+
+  await page
+    .getByRole("button", { name: "Save favourite", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Add to worship set", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Present one stanza", exact: true })
+    .click();
+  assert.equal(
+    (await page.locator(".hymn-text .stanza-hidden").count()) > 0,
+    true,
+  );
+  await page.getByRole("button", { name: "Next stanza", exact: true }).click();
+  assert.match(await page.locator(".hymn-text").innerText(), /Stanza 2 of/);
+  await page
+    .getByRole("button", { name: "Show full hymn", exact: true })
+    .click();
+  assert.equal(await page.locator(".hymn-text .stanza-hidden").count(), 0);
+  const choices = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("abide-hymns")),
+  );
+  assert.ok(choices.favorites.includes("amazing-grace"));
+  assert.ok(choices.set.includes("amazing-grace"));
+  assert.equal(choices.recent[0], "amazing-grace");
+
+  assert.equal(await page.locator(".hymn-list").count(), 0);
+  assert.equal(
+    await page.getByLabel("Search hymns", { exact: true }).count(),
+    0,
   );
   await page
     .getByRole("button", { name: "Back to hymns", exact: false })

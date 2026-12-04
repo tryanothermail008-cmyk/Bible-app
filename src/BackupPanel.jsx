@@ -81,7 +81,8 @@ export default function BackupPanel({ library, recordingActive }) {
       <h2>Back up & restore</h2>
       <p>
         Export saved verses, notes, prayers, plan progress, notebooks, reading
-        preferences and message transcripts. Optionally include recorded audio.
+        preferences, hymn favourites/recent history/worship set and message
+        transcripts. Optionally include recorded audio.
       </p>
       <p className="message-alert">
         Backups are not encrypted. Anyone with the file can read your notes,

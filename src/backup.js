@@ -1,3 +1,4 @@
+import { validHymnPreferences } from "./hymn-preferences.js";
 import { validJourney } from "./journey.js";
 import { validStudy } from "./sermon.js";
 import {
@@ -8,6 +9,7 @@ import {
 export const AUDIO_LIMIT = 20 * 1024 * 1024,
   FILE_LIMIT = 40 * 1024 * 1024;
 const keys = [
+  "hymns",
   "saved",
   "prayers",
   "plans",
@@ -98,6 +100,7 @@ export function validateBackup(input, library) {
   )
     fail();
   const d = input.data;
+  if (d.hymns !== undefined && !validHymnPreferences(d.hymns)) fail();
   if (
     d.journey !== undefined &&
     d.journey !== null &&
@@ -277,6 +280,20 @@ export async function restoreBackup(validated, preferences) {
     writes = {};
   const current = (key) =>
     JSON.parse(localStorage.getItem("abide-" + key) || "null");
+  if (data.hymns) {
+    const old = current("hymns");
+    writes.hymns = Object.fromEntries(
+      ["favorites", "recent", "set"].map((key) => [
+        key,
+        [
+          ...new Set([
+            ...(validHymnPreferences(old) ? old[key] : []),
+            ...data.hymns[key],
+          ]),
+        ].slice(0, key === "recent" ? 30 : 500),
+      ]),
+    );
+  }
   if (data.journey && !current("journey")) writes.journey = data.journey;
   if (data.saved) writes.saved = { ...data.saved, ...(current("saved") || {}) };
   if (data.plans) {

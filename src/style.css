@@ -61,3 +61,19 @@
 .hymn-reading-page { max-width: 760px; margin: 20px auto; }
 .hymn-reading-page h2 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; }
 .hymn-reading-page > div { padding: 8px 0 20px; }
+.hymn-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:16px 0; }
+.stanza-hidden { display:none; }
+.hymn-presentation > div:not(.hymn-actions) { font-size:clamp(28px,4vw,48px) !important; }
+@media print {
+  body:has(.hymn-reading-page) * { visibility:hidden; }
+  body:has(.hymn-reading-page) .hymn-reading-page,
+  body:has(.hymn-reading-page) .hymn-reading-page * { visibility:visible; }
+  body:has(.hymn-reading-page) .hymn-reading-page { position:absolute; left:0; top:0; margin:0; max-width:none; color:black; background:white; }
+  .hymn-reading-page button, .hymn-reading-page input, .hymn-reading-page label,
+  .hymn-reading-page .hymn-actions, .hymn-reading-page .small-print, .hymn-reading-page a { display:none !important; }
+  .hymn-reading-page .stanza-hidden { display:block; }
+  .hymn-reading-page p { break-inside:avoid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+}

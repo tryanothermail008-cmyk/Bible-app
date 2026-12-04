@@ -1,3 +1,4 @@
+import { loadHymnPreferences } from "./hymn-preferences";
 import Commentary from "./Commentary";
 import PersonalLibrary from "./PersonalLibrary";
 import React, { useEffect, useRef, useMemo, useState } from "react";
@@ -39,6 +40,51 @@ export default function StudyLibrary({ library, onRead }) {
     [book, setBook] = useState("all"),
     [page, setPage] = useState(0),
     [filmQuery, setFilmQuery] = useState("");
+  const [preferences, setPreferences] = useState(loadHymnPreferences);
+  const [shelf, setShelf] = useState("all");
+  const [storageError, setStorageError] = useState("");
+  const [presenting, setPresenting] = useState(false);
+  const [stanza, setStanza] = useState(0);
+  function savePreferences(next) {
+    try {
+      localStorage.setItem("abide-hymns", JSON.stringify(next));
+      setPreferences(next);
+      setStorageError("");
+    } catch {
+      setStorageError(
+        "Unable to save hymn choices. Device storage may be full or blocked.",
+      );
+    }
+  }
+  function openHymn(id) {
+    lastHymn.current = id;
+    setSelected(id);
+    setStanza(0);
+    setPresenting(false);
+    savePreferences({
+      ...preferences,
+      recent: [id, ...preferences.recent.filter((item) => item !== id)].slice(
+        0,
+        30,
+      ),
+    });
+  }
+  function toggleHymn(key, id) {
+    savePreferences({
+      ...preferences,
+      [key]: preferences[key].includes(id)
+        ? preferences[key].filter((item) => item !== id)
+        : [...preferences[key], id],
+    });
+  }
+  function moveHymn(id, offset) {
+    const next = [...preferences.set],
+      from = next.indexOf(id),
+      to = from + offset;
+    if (from < 0 || to < 0 || to >= next.length) return;
+    [next[from], next[to]] = [next[to], next[from]];
+    savePreferences({ ...preferences, set: next });
+  }
   const results = useMemo(
     () => concordance(library[edition], submitted, book),
     [library, edition, submitted, book],
@@ -59,8 +105,15 @@ export default function StudyLibrary({ library, onRead }) {
   function backToHymns() {
     returningToList.current = true;
     setSelected(null);
+    setPresenting(false);
   }
-  const matches = searchHymns(query, topic),
+  const filtered = searchHymns(query, topic);
+  const matches =
+      shelf === "all"
+        ? filtered
+        : preferences[shelf]
+            .map((id) => filtered.find((h) => h.id === id))
+            .filter(Boolean),
     hymn = hymns.find((h) => h.id === selected);
   return (
     <section className="study-library">
@@ -95,9 +148,25 @@ export default function StudyLibrary({ library, onRead }) {
       </div>
       {view === "HYMN" && (
         <>
+          {storageError && <p role="alert">{storageError}</p>}
           {!hymn && (
             <>
               <h2>Choose a hymn</h2>
+              <label htmlFor="hymn-shelf">My hymn collection</label>
+              <select
+                id="hymn-shelf"
+                value={shelf}
+                onChange={(e) => setShelf(e.target.value)}
+              >
+                <option value="all">All hymns</option>
+                <option value="favorites">Favourites</option>
+                <option value="recent">Recently opened</option>
+                <option value="set">Worship set</option>
+              </select>
+              <p>
+                Favourites and your ordered worship set stay on this device and
+                are included in new backups.
+              </p>
               <p>
                 All {hymns.length} hymns from your supplied hymnbook, publicly
                 searchable and readable here without importing. This is that
@@ -132,8 +201,7 @@ export default function StudyLibrary({ library, onRead }) {
                     key={h.id}
                     id={`choose-hymn-${h.id}`}
                     onClick={() => {
-                      lastHymn.current = h.id;
-                      setSelected(h.id);
+                      openHymn(h.id);
                     }}
                     aria-pressed={selected === h.id}
                   >
@@ -151,7 +219,7 @@ export default function StudyLibrary({ library, onRead }) {
           )}
           {hymn && (
             <article
-              className="hymn-text hymn-reading-page"
+              className={`hymn-text hymn-reading-page ${presenting ? "hymn-presentation" : ""}`}
               aria-label="Hymn reader"
             >
               <button className="outline" onClick={backToHymns}>
@@ -163,6 +231,109 @@ export default function StudyLibrary({ library, onRead }) {
               <p>
                 {hymn.author} · {hymn.year} · English
               </p>
+              <div className="hymn-actions">
+                <button
+                  className="outline"
+                  aria-pressed={preferences.favorites.includes(hymn.id)}
+                  onClick={() => toggleHymn("favorites", hymn.id)}
+                >
+                  {preferences.favorites.includes(hymn.id)
+                    ? "Remove favourite"
+                    : "Save favourite"}
+                </button>
+                <button
+                  className="outline"
+                  aria-pressed={preferences.set.includes(hymn.id)}
+                  onClick={() => toggleHymn("set", hymn.id)}
+                >
+                  {preferences.set.includes(hymn.id)
+                    ? "Remove from worship set"
+                    : "Add to worship set"}
+                </button>
+                <button
+                  className="outline"
+                  onClick={() => {
+                    setPresenting(!presenting);
+                    setStanza(0);
+                  }}
+                >
+                  {presenting ? "Show full hymn" : "Present one stanza"}
+                </button>
+                <button className="outline" onClick={() => window.print()}>
+                  Print hymn
+                </button>
+                {preferences.set.includes(hymn.id) && (
+                  <>
+                    <p>
+                      Worship set: {preferences.set.indexOf(hymn.id) + 1} of{" "}
+                      {preferences.set.length}
+                    </p>
+                    <button
+                      className="outline"
+                      disabled={preferences.set.indexOf(hymn.id) === 0}
+                      onClick={() => moveHymn(hymn.id, -1)}
+                    >
+                      Move earlier in set
+                    </button>
+                    <button
+                      className="outline"
+                      disabled={
+                        preferences.set.indexOf(hymn.id) ===
+                        preferences.set.length - 1
+                      }
+                      onClick={() => moveHymn(hymn.id, 1)}
+                    >
+                      Move later in set
+                    </button>
+                    <button
+                      className="outline"
+                      disabled={preferences.set.indexOf(hymn.id) === 0}
+                      onClick={() =>
+                        openHymn(
+                          preferences.set[preferences.set.indexOf(hymn.id) - 1],
+                        )
+                      }
+                    >
+                      Previous hymn in set
+                    </button>
+                    <button
+                      className="outline"
+                      disabled={
+                        preferences.set.indexOf(hymn.id) ===
+                        preferences.set.length - 1
+                      }
+                      onClick={() =>
+                        openHymn(
+                          preferences.set[preferences.set.indexOf(hymn.id) + 1],
+                        )
+                      }
+                    >
+                      Next hymn in set
+                    </button>
+                  </>
+                )}
+              </div>
+              {presenting && (
+                <div className="hymn-actions">
+                  <button
+                    className="outline"
+                    disabled={stanza === 0}
+                    onClick={() => setStanza(stanza - 1)}
+                  >
+                    Previous stanza
+                  </button>
+                  <span role="status">
+                    Stanza {stanza + 1} of {hymn.lyrics.split("\n\n").length}
+                  </span>
+                  <button
+                    className="outline"
+                    disabled={stanza >= hymn.lyrics.split("\n\n").length - 1}
+                    onClick={() => setStanza(stanza + 1)}
+                  >
+                    Next stanza
+                  </button>
+                </div>
+              )}
               <label htmlFor="hymn-size">Hymn text size</label>
               <input
                 id="hymn-size"
@@ -173,8 +344,15 @@ export default function StudyLibrary({ library, onRead }) {
                 onChange={(e) => setSize(Number(e.target.value))}
               />
               <div style={{ fontSize: size }}>
-                {hymn.lyrics.split("\n\n").map((stanza, i) => (
-                  <p key={i}>{stanza}</p>
+                {hymn.lyrics.split("\n\n").map((text, i) => (
+                  <p
+                    key={i}
+                    className={
+                      presenting && i !== stanza ? "stanza-hidden" : ""
+                    }
+                  >
+                    {text}
+                  </p>
                 ))}
               </div>
               {Number.isInteger(hymn.b) ? (
