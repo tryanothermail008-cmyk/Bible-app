@@ -58,3 +58,6 @@
 .concordance-result { border-bottom:1px solid var(--line); padding:12px 0; }
 @media(max-width:800px){.hymn-list {grid-template-columns:1fr}.mobile-nav{overflow-x:auto;justify-content:flex-start}.mobile-nav button{flex:0 0 58px;min-width:58px}}
 .personal-text {white-space:pre-wrap;overflow-wrap:anywhere;font-family:Georgia,serif;font-size:20px;line-height:1.8}
+.hymn-reading-page { max-width: 760px; margin: 20px auto; }
+.hymn-reading-page h2 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; }
+.hymn-reading-page > div { padding: 8px 0 20px; }

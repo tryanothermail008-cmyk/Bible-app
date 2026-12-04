@@ -1,6 +1,6 @@
 import Commentary from "./Commentary";
 import PersonalLibrary from "./PersonalLibrary";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useRef, useMemo, useState } from "react";
 import { hymns, searchHymns, concordance, fold } from "./hymns";
 import { downloadBlob } from "./message-store";
 const films = [
@@ -43,6 +43,23 @@ export default function StudyLibrary({ library, onRead }) {
     () => concordance(library[edition], submitted, book),
     [library, edition, submitted, book],
   );
+  const hymnHeading = useRef(null);
+  const lastHymn = useRef(null);
+  const returningToList = useRef(false);
+  useEffect(() => {
+    if (view !== "HYMN") return;
+    if (selected) {
+      hymnHeading.current?.focus();
+      window.scrollTo(0, 0);
+    } else if (returningToList.current) {
+      returningToList.current = false;
+      document.getElementById(`choose-hymn-${lastHymn.current}`)?.focus();
+    }
+  }, [selected, view]);
+  function backToHymns() {
+    returningToList.current = true;
+    setSelected(null);
+  }
   const matches = searchHymns(query, topic),
     hymn = hymns.find((h) => h.id === selected);
   return (
@@ -78,53 +95,71 @@ export default function StudyLibrary({ library, onRead }) {
       </div>
       {view === "HYMN" && (
         <>
-          <h2>HYMN</h2>
-          <p>
-            All {hymns.length} hymns from your supplied hymnbook, publicly
-            searchable and readable here without importing. This is that
-            collection, not every Christian hymn. Text variants and stanza
-            selections are preserved from the upload.
-          </p>
-          <label htmlFor="hymn-search">Search hymns</label>
-          <input
-            id="hymn-search"
-            type="search"
-            maxLength={200}
-            placeholder="Title, author, theme or words"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-          <label htmlFor="hymn-topic">Hymn theme</label>
-          <select
-            id="hymn-topic"
-            value={topic}
-            onChange={(e) => setTopic(e.target.value)}
-          >
-            <option value="all">All themes</option>
-            {[...new Set(hymns.map((h) => h.topic))].map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </select>
-          <p role="status">{matches.length} hymns found</p>
-          <div className="hymn-list">
-            {matches.map((h) => (
-              <button
-                className="outline"
-                key={h.id}
-                onClick={() => setSelected(h.id)}
-                aria-pressed={selected === h.id}
+          {!hymn && (
+            <>
+              <h2>Choose a hymn</h2>
+              <p>
+                All {hymns.length} hymns from your supplied hymnbook, publicly
+                searchable and readable here without importing. This is that
+                collection, not every Christian hymn. Text variants and stanza
+                selections are preserved from the upload.
+              </p>
+              <label htmlFor="hymn-search">Search hymns</label>
+              <input
+                id="hymn-search"
+                type="search"
+                maxLength={200}
+                placeholder="Title, author, theme or words"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              <label htmlFor="hymn-topic">Hymn theme</label>
+              <select
+                id="hymn-topic"
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
               >
-                {h.title}
-                <small>
-                  {h.author} · {h.topic}
-                </small>
-              </button>
-            ))}
-          </div>
-          {!matches.length && <p>Try a shorter phrase or a different theme.</p>}
+                <option value="all">All themes</option>
+                {[...new Set(hymns.map((h) => h.topic))].map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+              <p role="status">{matches.length} hymns found</p>
+              <div className="hymn-list">
+                {matches.map((h) => (
+                  <button
+                    className="outline"
+                    key={h.id}
+                    id={`choose-hymn-${h.id}`}
+                    onClick={() => {
+                      lastHymn.current = h.id;
+                      setSelected(h.id);
+                    }}
+                    aria-pressed={selected === h.id}
+                  >
+                    {h.title}
+                    <small>
+                      {h.author} · {h.topic}
+                    </small>
+                  </button>
+                ))}
+              </div>
+              {!matches.length && (
+                <p>Try a shorter phrase or a different theme.</p>
+              )}
+            </>
+          )}
           {hymn && (
-            <article className="hymn-text">
-              <h2>{hymn.title}</h2>
+            <article
+              className="hymn-text hymn-reading-page"
+              aria-label="Hymn reader"
+            >
+              <button className="outline" onClick={backToHymns}>
+                ← Back to hymns
+              </button>
+              <h2 ref={hymnHeading} tabIndex={-1}>
+                {hymn.title}
+              </h2>
               <p>
                 {hymn.author} · {hymn.year} · English
               </p>
@@ -183,20 +218,24 @@ export default function StudyLibrary({ library, onRead }) {
               </p>
             </article>
           )}
-          <p className="small-print">
-            Lyrics transcribed from the user-supplied hymnbook for public
-            inclusion at the owner’s request. Its history prose is not included.
-            Source public-domain labels are not a worldwide rights guarantee;
-            translations and modern arrangements may have separate rights. No
-            recordings or sheet music are bundled.
-          </p>
-          <a
-            href="https://hymnary.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Explore the wider Hymnary catalog online
-          </a>
+          {!hymn && (
+            <>
+              <p className="small-print">
+                Lyrics transcribed from the user-supplied hymnbook for public
+                inclusion at the owner’s request. Its history prose is not
+                included. Source public-domain labels are not a worldwide rights
+                guarantee; translations and modern arrangements may have
+                separate rights. No recordings or sheet music are bundled.
+              </p>
+              <a
+                href="https://hymnary.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Explore the wider Hymnary catalog online
+              </a>
+            </>
+          )}
         </>
       )}
       {view === "Commentary" && <Commentary onRead={onRead} />}

@@ -61,6 +61,29 @@ try {
     .getByRole("button", { name: "Amazing Grace", exact: false })
     .click();
   assert.match(await page.locator(".hymn-text").innerText(), /John Newton/);
+  assert.equal(await page.locator(".hymn-list").count(), 0);
+  assert.equal(
+    await page.getByLabel("Search hymns", { exact: true }).count(),
+    0,
+  );
+  assert.equal(
+    await page
+      .getByRole("heading", { name: "Amazing Grace", exact: true })
+      .evaluate((el) => el === document.activeElement),
+    true,
+  );
+  await page
+    .getByRole("button", { name: "Back to hymns", exact: false })
+    .click();
+  assert.equal(
+    await page.getByLabel("Search hymns", { exact: true }).inputValue(),
+    "wretch",
+  );
+  assert.equal(await page.locator(".hymn-reading-page").count(), 0);
+  await page
+    .getByRole("button", { name: "Amazing Grace", exact: false })
+    .click();
+
   const event = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download hymn text" }).click();
   const file = await event;
