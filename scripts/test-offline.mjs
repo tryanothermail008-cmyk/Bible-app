@@ -39,14 +39,14 @@ await page.goto(process.env.TEST_URL || "http://localhost:4173");
 await page
   .getByTestId("offline-state")
   .getByText("Offline reading ready", { exact: true })
-  .waitFor({ timeout: 30000 });
+  .waitFor({ timeout: 30000, state: "attached" });
 await page.waitForFunction(() => !!navigator.serviceWorker.controller);
 await context.setOffline(true);
 await page.reload();
 await page
   .getByRole("heading", { name: "A little closer, every day." })
   .waitFor();
-await page.getByText("You’re offline", { exact: true }).waitFor();
+await page.getByText("You’re offline", { exact: true }).waitFor({state:"attached"});
 const nav = (name) =>
   page.locator(".mobile-nav").getByRole("button", { name, exact: true });
 await nav("Bible").click();
@@ -145,7 +145,7 @@ await page
 await page
   .getByTestId("offline-state")
   .getByText("Offline reading ready", { exact: true })
-  .waitFor();
+  .waitFor({ state: "attached" });
 assert.ok(
   await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
 );

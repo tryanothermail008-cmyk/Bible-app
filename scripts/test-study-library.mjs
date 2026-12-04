@@ -49,8 +49,10 @@ try {
   await page
     .getByTestId("offline-state")
     .getByText("Offline reading ready", { exact: true })
-    .waitFor();
+    .waitFor({ state: "attached" });
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  assert.equal(await page.getByTestId('offline-state').isVisible(),false);
+  assert.equal(await page.getByRole('button',{name:'Offline readiness',exact:true}).isVisible(),false);
   await context.setOffline(true);
   await page
     .locator(".mobile-nav")
