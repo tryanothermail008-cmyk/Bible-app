@@ -1,3 +1,4 @@
+import { validReadingPositions } from "./reading-positions.js";
 import { validComfortSettings } from "./reading-comfort.js";
 import { validHymnPreferences } from "./hymn-preferences.js";
 import { validJourney } from "./journey.js";
@@ -10,6 +11,7 @@ import {
 export const AUDIO_LIMIT = 20 * 1024 * 1024,
   FILE_LIMIT = 40 * 1024 * 1024;
 const keys = [
+  "readingPositions",
   "hymns",
   "saved",
   "prayers",
@@ -101,6 +103,11 @@ export function validateBackup(input, library) {
   )
     fail();
   const d = input.data;
+  if (
+    d.readingPositions !== undefined &&
+    !validReadingPositions(d.readingPositions)
+  )
+    fail();
   if (d.hymns !== undefined && !validHymnPreferences(d.hymns)) fail();
   if (
     d.journey !== undefined &&
@@ -310,7 +317,12 @@ export async function restoreBackup(validated, preferences) {
       writes[key] = [...old, ...data[key].filter((x) => !ids.has(x.id))];
     }
   if (preferences)
-    for (const key of ["settings", "translation", "position"])
+    for (const key of [
+      "settings",
+      "translation",
+      "position",
+      "readingPositions",
+    ])
       if (data[key] !== undefined) writes[key] = data[key];
   const before = {};
   try {

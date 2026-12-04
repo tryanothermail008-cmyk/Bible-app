@@ -98,6 +98,8 @@ try {
         .replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
     ),
   );
+  assert.equal(await page.getByLabel("Search personal texts",{exact:true}).count(),0);
+  await page.getByRole("button",{name:"Back to personal collection",exact:false}).click();
   await page
     .getByLabel("Personal collection", { exact: true })
     .selectOption("0");
@@ -109,6 +111,7 @@ try {
     (await page.locator(".personal-text").innerText()).trim(),
     data.books[0].pages[1].text.trim(),
   );
+  await page.getByRole("button",{name:"Back to personal collection",exact:false}).click();
   const event = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export personal library" }).click();
   const download = await event;
@@ -125,6 +128,9 @@ try {
     .getByRole("button", { name: "Personal library", exact: true })
     .click();
   await page.getByRole("button", { name: "Export personal library" }).waitFor();
+  await page.getByRole("button",{name:"Continue personal reading:",exact:false}).click();
+  assert.equal((await page.locator(".personal-text").innerText()).trim(),data.books[0].pages[1].text.trim());
+  await page.getByRole("button",{name:"Back to personal collection",exact:false}).click();
   await page
     .getByLabel("Import personal library file", { exact: false })
     .setInputFiles({

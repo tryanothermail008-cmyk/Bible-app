@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { loadReadingPositions, saveReadingPosition } from "./reading-positions";
+import React, { useState, useEffect, useRef } from "react";
 import { fold } from "./hymns";
 export const commentary = [
   {
@@ -58,6 +59,53 @@ export const commentary = [
 ];
 export default function Commentary({ onRead }) {
   const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState(null),
+    [last, setLast] = useState(() => loadReadingPositions().commentary),
+    [notice, setNotice] = useState("");
+  const heading = useRef(null),
+    previous = useRef(null);
+  useEffect(() => {
+    if (selected) heading.current?.focus();
+    else if (previous.current)
+      document.getElementById(previous.current)?.focus();
+  }, [selected]);
+  function choose(note, id) {
+    previous.current = id;
+    setSelected(note);
+    setLast(note.reference);
+    try {
+      saveReadingPosition("commentary", note.reference);
+    } catch {
+      setNotice("Reading position could not be saved.");
+    }
+  }
+  if (selected)
+    return (
+      <article className="commentary-reader">
+        <button className="outline" onClick={() => setSelected(null)}>
+          ← Back to commentary
+        </button>
+        <h2 ref={heading} tabIndex={-1}>
+          {selected.title}
+        </h2>
+        <strong>{selected.reference}</strong>
+        <p className="small-print">
+          AI-assisted editorial commentary—not Scripture or a named scholar’s
+          work.
+        </p>
+        <p className="personal-text">{selected.text}</p>
+        <p>
+          <strong>Reflect:</strong> {selected.question}
+        </p>
+        <button
+          className="primary"
+          onClick={() => onRead(selected.b, selected.c, "asv")}
+        >
+          Read passage: {selected.reference}
+        </button>
+        {notice && <p role="status">{notice}</p>}
+      </article>
+    );
   const matches = commentary.filter((n) =>
     fold([n.title, n.reference, n.text].join(" ")).includes(fold(query).trim()),
   );
@@ -81,19 +129,33 @@ export default function Commentary({ onRead }) {
         placeholder="Passage, title or topic"
       />
       <p role="status">{matches.length} commentary notes found</p>
-      {matches.map((n) => (
-        <article className="hymn-text" key={n.reference}>
-          <h3>{n.title}</h3>
-          <strong>{n.reference}</strong>
-          <p>{n.text}</p>
-          <button className="primary" onClick={() => onRead(n.b, n.c, "asv")}>
-            Read passage: {n.reference}
+      {commentary.some((n) => n.reference === last) && (
+        <button
+          id="commentary-resume"
+          className="outline"
+          onClick={() =>
+            choose(
+              commentary.find((n) => n.reference === last),
+              "commentary-resume",
+            )
+          }
+        >
+          Continue commentary: {last}
+        </button>
+      )}
+      <div className="hymn-list">
+        {matches.map((n) => (
+          <button
+            id={`commentary-${n.b}-${n.c}`}
+            className="outline"
+            key={n.reference}
+            onClick={() => choose(n, `commentary-${n.b}-${n.c}`)}
+          >
+            {n.title}
+            <small>{n.reference}</small>
           </button>
-          <p>
-            <strong>Reflect:</strong> {n.question}
-          </p>
-        </article>
-      ))}
+        ))}
+      </div>
       {!matches.length && (
         <p>No notes match. Try “grace”, “love” or “Psalm”.</p>
       )}

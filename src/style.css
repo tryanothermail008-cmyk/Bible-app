@@ -97,3 +97,5 @@
 @media(max-width:600px) { .compare-head,.compare-row { grid-template-columns:1fr; } .compare-head { display:none; } }
 .compare-mobile-label { display:none; }
 @media(max-width:600px) { .compare-mobile-label { display:block; font:600 12px Arial,sans-serif; color:var(--muted); margin-bottom:4px; } }
+.commentary-reader,.personal-reader { max-width:var(--reading-width); margin:24px auto; }
+.commentary-reader .personal-text,.personal-reader .personal-text { font-family:var(--reading-font); line-height:var(--reading-spacing); font-size:var(--reading-size); }

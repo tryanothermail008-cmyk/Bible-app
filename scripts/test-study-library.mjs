@@ -198,7 +198,12 @@ try {
   );
   await page.getByRole("button", { name: "Commentary", exact: true }).click();
   await page.getByLabel("Search commentary", { exact: true }).fill("grace");
-  assert.equal(await page.locator(".hymn-text").count(), 1);
+  await page.getByRole("button", {name:"Grace and a life of good works",exact:false}).click();
+  assert.equal(await page.getByLabel("Search commentary",{exact:true}).count(),0);
+  await page.getByRole("button",{name:"Back to commentary",exact:false}).click();
+  assert.equal(await page.getByLabel("Search commentary",{exact:true}).inputValue(),"grace");
+  await page.getByRole("button",{name:"Continue commentary:",exact:false}).click();
+  assert.equal(await page.locator(".commentary-reader").count(), 1);
   await page
     .getByRole("button", {
       name: "Read passage: Ephesians 2:1–10",

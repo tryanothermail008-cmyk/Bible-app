@@ -45,3 +45,10 @@ Private AMP/NKJV remain page-based until verse mapping is validated. Commentary 
 - Mobile parallel reading stacks translations at widths below 600px with per-verse edition labels.
 - Comfort fields persist in existing settings and are validated/restored through backups; old backups without these optional fields use defaults.
 - Tests cover controls/persistence/computed verse spacing/focus navigation, malformed preference bounds, general browser regression and existing parallel-reading/backup flows. Real-device accessibility review remains pending.
+
+## Fifth increment: dedicated commentary/private readers
+- Commentary now opens from a searchable title list into a separate reading view, retaining AI-assisted source labels. Back preserves the query and restores selection focus.
+- Personal library opens a hymn/PDF page into a separate reader; import/export/search controls are no longer mixed with the text. Previous/next entries remain available. Back retains the query and result page.
+- Separate commentary and personal resume buttons remember last entries on this device. Personal resume checks collection title/count/bounds; replacing an imported collection resets its saved position. This is an entry/page position, not a precise scroll offset or content hash.
+- Positions are validated in normal/encrypted backups and restored when “Also restore reading preferences and last position” is selected. Private texts remain separate exports.
+- Shared font/spacing/width preferences apply to these readers. Full supplied private-library test (62 hymns, two PDF books), synthetic import test, commentary navigation and validation tests pass.
