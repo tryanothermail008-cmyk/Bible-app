@@ -425,7 +425,7 @@ function App() {
             <span className="avatar">Y</span>
           </div>
         </header>
-        <div hidden={tab === "Today"}>
+        <div hidden aria-hidden="true">
           <OfflineStatus />
         </div>
         {error ? (
@@ -641,6 +641,32 @@ function App() {
                   </button>
                 )}
                 <PassageJump bible={bible} onJump={jump} />
+                <div className="verse-picker-row">
+                  <label htmlFor="verse-picker">Select a verse to read</label>
+                  <select
+                    id="verse-picker"
+                    aria-label="Verse"
+                    value={
+                      passage && passage.b === bi && passage.c === ci
+                        ? passage.v
+                        : ""
+                    }
+                    onChange={(e) => {
+                      if (e.target.value === "") return;
+                      const v = Number(e.target.value);
+                      setCompare(false);
+                      open(bi, ci, { b: bi, c: ci, v, endC: ci, endV: v });
+                    }}
+                  >
+                    <option value="">Go to verse…</option>
+                    {chapter.map((text, v) => (
+                      <option value={v} key={v} disabled={!text}>
+                        Verse {v + 1}
+                        {!text ? " (not present)" : ""}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <div className="reader-toolbar">
                   <select
                     aria-label="Book"
@@ -664,28 +690,7 @@ function App() {
                       </option>
                     ))}
                   </select>
-                  <select
-                    aria-label="Verse"
-                    value={
-                      passage && passage.b === bi && passage.c === ci
-                        ? passage.v
-                        : ""
-                    }
-                    onChange={(e) => {
-                      if (e.target.value === "") return;
-                      const v = Number(e.target.value);
-                      setCompare(false);
-                      open(bi, ci, { b: bi, c: ci, v, endC: ci, endV: v });
-                    }}
-                  >
-                    <option value="">Go to verse…</option>
-                    {chapter.map((text, v) => (
-                      <option value={v} key={v} disabled={!text}>
-                        Verse {v + 1}
-                        {!text ? " (not present)" : ""}
-                      </option>
-                    ))}
-                  </select>
+
                   <button
                     className="translation translation-chooser"
                     aria-label="Choose translation"
@@ -1339,8 +1344,8 @@ function App() {
                   Choose Bible translation
                 </button>
                 <p>
-                  Open Bible or Apps to check Offline readiness and download
-                  limitations. The home screen keeps these status labels hidden.
+                  Offline Bible files prepare automatically in the background
+                  when you open the app online.
                 </p>
                 <small>
                   Notes and prayers live on this device. Clearing browser data

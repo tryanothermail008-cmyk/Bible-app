@@ -106,3 +106,7 @@
 .reference-library input { width:100%; padding:12px; background:var(--paper); color:inherit; border:1px solid var(--line); margin:12px 0; }
 .reference-library .search-full-text { max-width:var(--reading-width); margin:20px auto; }
 .reference-notices { white-space:pre-wrap; overflow-wrap:anywhere; max-height:400px; overflow:auto; font:13px/1.6 system-ui,sans-serif; }
+.verse-picker-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:16px; margin:16px 0; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+.verse-picker-row label { font-weight:600; font-size:15px; }
+.verse-picker-row select { min-width:160px; min-height:44px; padding:10px; border:1px solid var(--line); border-radius:6px; color:inherit; background:var(--paper); }
+@media(max-width:600px) { .verse-picker-row { display:grid; grid-template-columns:1fr; } .verse-picker-row select { width:100%; } }

@@ -157,6 +157,8 @@ for (const code of ["BSB", "DARBY", "YLT"]) {
   await choose(code);
   await page.getByLabel("Book", { exact: true }).selectOption("42");
   await page.getByLabel("Chapter", { exact: true }).selectOption("2");
+  assert.equal(await page.getByText("Select a verse to read",{exact:true}).isVisible(),true);
+  assert.equal(await page.getByTestId("offline-state").isVisible(),false);
   await page.getByLabel("Verse", { exact: true }).selectOption("15");
   assert.equal(
     await page

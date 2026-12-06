@@ -121,31 +121,18 @@ await page.evaluate(async () => {
   await cache.delete("/kjv.json");
   document.dispatchEvent(new Event("visibilitychange"));
 });
-await page
-  .getByTestId("offline-state")
-  .getByText("Offline download incomplete", { exact: true })
-  .waitFor();
-await page
-  .getByRole("button", { name: "Offline readiness", exact: true })
-  .click();
-await page
-  .getByRole("button", { name: "Prepare / repair offline files", exact: true })
-  .click();
-await page
-  .getByText("Offline download could not complete.", { exact: false })
-  .waitFor();
-assert.equal(
-  await page.getByTestId("offline-state").textContent(),
-  "Offline download incomplete",
-);
+await page.getByTestId("offline-state").getByText("Offline download incomplete",{exact:true}).waitFor({state:"attached"});
+async function repair() {
+ return page.evaluate(()=>new Promise((resolve,reject)=>{
+   const channel=new MessageChannel();const timer=setTimeout(()=>reject(Error('Repair timed out')),30000);
+   channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data);};
+   navigator.serviceWorker.controller.postMessage({type:'PREPARE_OFFLINE'},[channel.port2]);
+ }));
+}
+assert.equal((await repair()).ready,false);
 await context.setOffline(false);
-await page
-  .getByRole("button", { name: "Prepare / repair offline files", exact: true })
-  .click();
-await page
-  .getByTestId("offline-state")
-  .getByText("Offline reading ready", { exact: true })
-  .waitFor({ state: "attached" });
+assert.equal((await repair()).ready,true);
+assert.equal(await page.getByTestId('offline-state').isVisible(),false);
 assert.ok(
   await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
 );
