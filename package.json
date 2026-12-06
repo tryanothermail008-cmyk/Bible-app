@@ -5,12 +5,24 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/version-offline-cache.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test:browser": "node scripts/test-app.mjs",
     "test:data": "node scripts/test-data.mjs",
     "test:messages": "node scripts/test-messages.mjs",
-    "test:translations": "node scripts/test-translations.mjs"
+    "test:translations": "node scripts/test-translations.mjs",
+    "test:install": "node scripts/test-install.mjs",
+    "test:offline": "node scripts/test-offline.mjs",
+    "test:unit": "node scripts/test-phase1-unit.mjs",
+    "test:phase1": "node scripts/test-phase1.mjs",
+    "test:journey": "node scripts/test-journey.mjs && node scripts/test-journey-browser.mjs",
+    "test:study": "node scripts/test-study-library.mjs",
+    "test:personal": "node scripts/test-personal-library.mjs",
+    "test:crypto": "node scripts/test-backup-crypto.mjs",
+    "test:search": "node scripts/test-local-search.mjs",
+    "test:devotional": "node scripts/test-devotional.mjs",
+    "test:resources": "node scripts/test-reference-packs.mjs",
+    "test:calendar": "node scripts/test-calendar.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

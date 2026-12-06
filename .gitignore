@@ -11,3 +11,16 @@
 .env
 .env.*
 !.env.example
+
+# User-supplied copyrighted PDFs and raw conversion output (never deploy)
+/private-imports/
+
+# Private native build payloads, platform projects, dependencies and installers
+/native/web/
+/native/node_modules/
+/native/release/
+/native/android/
+/native/package-lock.json
+
+# Downloaded source caches
+.cache/

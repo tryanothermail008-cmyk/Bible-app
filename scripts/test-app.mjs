@@ -13,9 +13,30 @@ const page=await context.newPage();
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto(process.env.TEST_URL||'http://localhost:4173');
 await page.getByRole('heading',{name:'A little closer, every day.'}).waitFor();
+for(const tab of ['Bible','Apps','Saved','Plans','Prayer','Today']) {
+ await page.locator(page.viewportSize().width <= 800 ? '.mobile-nav' : 'nav').getByRole('button',{name:new RegExp(tab)}).click();
+ for(const text of ['Online','Offline reading ready','Offline readiness']) assert.equal(await page.getByText(text,{exact:true}).count(),0);
+ assert.equal(await page.locator('.offline-status').count(),0);
+}
+
 await page.screenshot({path:'test-results/desktop.png',fullPage:true});
 await page.getByRole('button',{name:'Read chapter',exact:true}).click();
 await page.getByRole('heading',{name:'Psalms 46',exact:true}).waitFor();
+await page.getByRole('button',{name:'Focus on reading',exact:true}).click();
+assert.equal(await page.locator('aside').isVisible(),false);
+await page.getByRole('button',{name:'Reading preferences',exact:true}).click();
+await page.getByLabel('Reading font',{exact:true}).selectOption('sans');
+await page.getByLabel('Line spacing',{exact:true}).selectOption('2.2');
+await page.getByLabel('Reading width',{exact:true}).selectOption('narrow');
+await page.getByLabel('Higher contrast',{exact:true}).check();
+await page.keyboard.press('Escape');
+assert.ok(await page.locator('.app').evaluate(el=>el.classList.contains('higher-contrast')));
+assert.equal(await page.locator('.verse').first().evaluate(el=>getComputedStyle(el).lineHeight),'46.2px');
+await page.getByRole('button',{name:'Exit focused reading',exact:true}).click();
+assert.equal(await page.locator('aside').isVisible(),true);
+const comfort=await page.evaluate(()=>JSON.parse(localStorage.getItem('abide-settings')));
+assert.equal(comfort.font,'sans');assert.equal(comfort.spacing,2.2);assert.equal(comfort.width,'narrow');
+
 await page.locator('.verse').nth(9).click();
 await page.getByLabel('Your reflection').fill('A quiet reminder to trust.');
 await page.getByRole('button',{name:'Highlight',exact:true}).click();
@@ -56,6 +77,12 @@ await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
 await context.setOffline(true);
 await page.reload();
 await page.getByRole('heading',{name:'A little closer, every day.'}).waitFor();
+for(const tab of ['Bible','Apps','Saved','Plans','Prayer','Today']) {
+ await page.locator(page.viewportSize().width <= 800 ? '.mobile-nav' : 'nav').getByRole('button',{name:new RegExp(tab)}).click();
+ for(const text of ['Online','Offline reading ready','Offline readiness']) assert.equal(await page.getByText(text,{exact:true}).count(),0);
+ assert.equal(await page.locator('.offline-status').count(),0);
+}
+
 await page.locator('.mobile-nav').getByRole('button',{name:'Bible',exact:true}).click();
 await page.getByRole('heading',{name:'Genesis 2',exact:true}).waitFor();
 assert.deepEqual(errors,[]);

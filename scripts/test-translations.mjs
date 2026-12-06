@@ -153,6 +153,29 @@ assert.ok(
     "only begotten Son",
   ),
 );
+for (const code of ["BSB", "DARBY", "YLT"]) {
+  await choose(code);
+  await page.getByLabel("Book", { exact: true }).selectOption("42");
+  await page.getByLabel("Chapter", { exact: true }).selectOption("2");
+  assert.equal(await page.getByText("Select a verse to read",{exact:true}).isVisible(),true);
+  assert.equal(await page.getByTestId("offline-state").isVisible(),false);
+  await page.getByLabel("Verse", { exact: true }).selectOption("15");
+  assert.equal(
+    await page
+      .locator("#verse-15")
+      .evaluate((el) => el.classList.contains("passage-selected")),
+    true,
+  );
+  await page.waitForFunction(() => {
+    const r = document.getElementById("verse-15").getBoundingClientRect();
+    return r.top >= 0 && r.top < innerHeight;
+  });
+  await page.getByLabel("Chapter", { exact: true }).selectOption("3");
+  assert.equal(
+    await page.getByLabel("Verse", { exact: true }).inputValue(),
+    "",
+  );
+}
 assert.deepEqual(errors, []);
 console.log(
   "PASS: actual KJV/OYCB wording, legacy ASV migration compatibility, edition-specific notes/highlights, saved edition reopening, accent-insensitive Yoruba search, unavailable edition labels, mobile layout, persisted selection and offline switching.",

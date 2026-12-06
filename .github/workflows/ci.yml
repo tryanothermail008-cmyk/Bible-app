@@ -1,0 +1,42 @@
+name: Abide checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:data
+      - run: npm run test:unit
+      - run: npm run test:crypto
+      - run: npm run test:search
+      - run: npm run test:devotional
+      - run: npm run test:resources
+      - run: npm run build
+      - name: Browser regression suites
+        shell: bash
+        run: |
+          npm run preview -- --port 4173 > /tmp/abide-preview.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          node --input-type=module -e 'for(let i=0;i<30;i++){try{const r=await fetch("http://localhost:4173");if(r.ok)process.exit(0)}catch{}await new Promise(r=>setTimeout(r,500))}process.exit(1)'
+          npm run test:browser
+          npm run test:translations
+          npm run test:install
+          npm run test:offline
+          npm run test:messages
+          npm run test:phase1
+          npm run test:journey
+          npm run test:calendar
+          npm run test:study
+          npm run test:personal

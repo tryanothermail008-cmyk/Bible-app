@@ -61,13 +61,15 @@ This is a public-source outline, not an exhaustive platform-by-platform test. No
 | Feature | Status | Scope / dependency |
 |---|---|---|
 | Complete Bible reading | Available | ASV, KJV and OYCB open Yoruba edition; 66 books each; remembered book/chapter and translation; see [translation status](TRANSLATIONS.md) |
-| Bible search | Available, basic | Text/phrase and exact full reference; first 60 matches |
+| Bible search | Available, basic | Text/phrase and passage aliases/ranges; first 60 text matches |
 | Bookmarks/highlights/reflections | Available | Single highlight color; stored in this browser |
-| Scripture reading plans | Available, basic | Three plans; manual progress |
+| Twice-through Bible journey | Implemented, pending release | 2,378 chapter marks, word-balanced portions, 364/312-day rhythms, catch-up and calendar export; [guide](TWICE-THROUGH-JOURNEY.md) |
+| Text-derived practice and reflection | Implemented, pending release | Missing-word quizzes, progressive verse memory, daily journal and book milestones |
+| Short Scripture reading plans | Available | Three optional plans; manual progress |
 | Prayer journal | Available, basic | Create, answered toggle, delete |
 | Theme and typography | Available | Light/dark and reader font-size slider |
-| Device read-aloud | Available where supported | Synthetic device voice, not narrated audio |
-| Offline Bible/app shell | Available after online load | Service worker; browser storage may be evicted |
+| Device read-aloud | Available where supported | Synthetic device voice, verse highlighting, pause/resume, speed and sleep timer; not narrated audio |
+| Offline Bible/app shell | Available after verified online preparation | Cache-first shell/text, full resource checks and repair; [offline scope and tests](OFFLINE.md); browser storage may be evicted |
 | Mobile installation | Implemented PWA | Install button/prompt when offered, Android and iOS instructions, standalone manifest, PNG icons; real-device install validation still required |
 | Live message recording | Implemented | Microphone permission, consent acknowledgement, pause/resume, chunked IndexedDB audio |
 | Long recordings | No app-imposed time cap | Not unlimited: storage, battery, browser and OS remain limits |
@@ -76,12 +78,15 @@ This is a public-source outline, not an exhaustive platform-by-platform test. No
 | Audio/transcript export | Implemented | Audio, Markdown, plain text; large audio streaming download needs supported desktop browser |
 | Interrupted-session recovery | Implemented for committed chunks | In-progress chunks/final seconds may be lost; verify recovered audio |
 | Transcription of saved/imported audio | **Not connected** | Requires speech-to-text backend or a feasible on-device model |
+| Sermon study workspace | Implemented | Personal summaries, references, takeaways, actions, timestamp bookmarks/jumps and Markdown export; [scope](SERMON-WORKSPACE.md) |
 | AI cleanup/summary, speaker diarization | **Not connected** | Requires model/provider, quality controls and explicit consent |
-| Translation switching / multilingual reading | Available, limited catalog | ASV, KJV, OYCB; requested NKJV/MSG/GNT/AMP/NLT/GW/ERV unavailable until permission is verified; side-by-side comparison remains planned |
+| Translation switching / multilingual reading | Available, limited catalog | ASV, KJV, OYCB; requested NKJV/MSG/GNT/AMP/NLT/GW/ERV unavailable until permission is verified; side-by-side comparison implemented |
 | Recorded Bible narration and background player | Planned | Licensed recordings and mobile background-playback testing |
 | Cross-references, commentaries, lexicons, maps | Planned | Vetted, licensed/open content; study index |
 | Custom plans/reminders/streaks | Planned | Scheduling, timezone and notification permission UX |
-| Cloud sync and secure backup | Planned | Authentication, backend, encryption, conflict resolution and deletion controls |
+| Portable file backup | Implemented | Local JSON merge restore; optional audio; plaintext, not encrypted; see [Phase 1](PHASE1.md) |
+| Study notebooks | Implemented | Local notes, folders, tags, search and verse links |
+| Cloud sync | Deferred by user | Local-only for now; no accounts/backend |
 | Shared plans, groups, churches | Planned | Social backend, privacy, moderation and reporting |
 | Native app-store releases | Not built | Current deliverable is an installable web app |
 
@@ -128,14 +133,13 @@ The app adds a document title, date, speaker, duration, transcript section, para
 
 Browser live recognition alone is **not sufficient** for guaranteed complete transcripts of long sermons. Production-grade support should add:
 
-1. An explicit choice of self-hosted speech-to-text versus a managed transcription provider, language targets, budget and retention policy.
-2. Authenticated/resumable uploads or direct object-storage uploads; per-session access control, file validation, quota and consent checks.
-3. A queued server worker that reconstructs audio, segments it into independently decodable pieces with overlap and timestamps, runs transcription with retries and deduplicates boundaries. Raw MediaRecorder timeslices are not necessarily independently playable audio files.
-4. Job status, failure/retry UI, recovery from network loss and a durable transcript tied to the recording. Reprocess audio to fill live-recognition gaps.
-5. Optional diarization and formatting/summary generation that retains a verbatim transcript and labels model-generated summaries separately. Never silently invent Scripture references or change the speaker’s meaning.
-6. Encryption, explicit retention/deletion, cost limits, export, and hours-long real-device acceptance tests including interruptions.
+The user selected **on-device/offline-first transcription** and **local-only storage**, with phased delivery. No downloadable ASR model is implemented yet. Next steps:
 
-No transcription provider account or credential was supplied or configured in this iteration. Do not put API keys in browser code or chat. Production credentials belong in server environment secrets.
+1. Validate a redistributable multilingual model and browser runtime, download size, memory usage and English/Yoruba accuracy on real phones.
+2. Add explicit model download/removal, readiness and storage checks. Never call browser live recognition offline ASR.
+3. Decode saved audio safely, segment with overlap, preserve timestamps and support cancellation/retry without overwriting manually corrected transcripts.
+4. Keep source audio and verbatim text separate from optional generated summaries; validate quotations and disclose errors.
+5. Test multi-hour recordings, interruptions, low memory and fully disconnected operation. Accounts, uploads and cloud sync are deferred.
 
 ## 6. Verification
 

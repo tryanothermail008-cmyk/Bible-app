@@ -1,0 +1,13 @@
+Additional Bible texts in Abide
+
+Berean Standard Bible (BSB): text dedicated to the public domain by the publisher on 30 April 2023. https://berean.bible/licensing.htm
+Produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com and the Berean Bible Translation Committee. Abide does not claim to be an official Berean product.
+
+Darby: historical English Darby Bible, source labelled 1889.
+Young's Literal Translation: historical 1898 edition.
+These historical texts are distributed as public-domain texts. Modern revisions/annotations are not included. Territorial copyright rules may differ; consult the applicable rules before redistributing.
+
+Data source: https://github.com/scrollmapper/bible_databases
+Revision: 59b18c5af5845728c275d5b7178ad0d024172b1f
+Files: formats/json/BSB.json, formats/json/Darby.json, formats/json/YLT.json
+Transformation: chapter/verse JSON converted to app arrays. Source verse numbers retained; missing verses are empty slots, not filled from another edition. No claim that verse numbering or manuscript choices agree with ASV/KJV.
