@@ -1,3 +1,4 @@
+import {waitForOffline} from "./offline-test-helper.mjs";
 import { chromium } from "@playwright/test";
 import binary from "@sparticuz/chromium";
 import { inflate } from "../node_modules/@sparticuz/chromium/build/lambdafs.js";
@@ -53,10 +54,7 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("dialog", (d) => d.accept());
   await page.goto("http://localhost:4173");
-  await page
-    .getByTestId("offline-state")
-    .getByText("Offline reading ready", { exact: true })
-    .waitFor({ state: "attached" });
+  await waitForOffline(page);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await context.setOffline(true);
   await page

@@ -13,6 +13,12 @@ const page=await context.newPage();
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto(process.env.TEST_URL||'http://localhost:4173');
 await page.getByRole('heading',{name:'A little closer, every day.'}).waitFor();
+for(const tab of ['Bible','Apps','Saved','Plans','Prayer','Today']) {
+ await page.locator(page.viewportSize().width <= 800 ? '.mobile-nav' : 'nav').getByRole('button',{name:new RegExp(tab)}).click();
+ for(const text of ['Online','Offline reading ready','Offline readiness']) assert.equal(await page.getByText(text,{exact:true}).count(),0);
+ assert.equal(await page.locator('.offline-status').count(),0);
+}
+
 await page.screenshot({path:'test-results/desktop.png',fullPage:true});
 await page.getByRole('button',{name:'Read chapter',exact:true}).click();
 await page.getByRole('heading',{name:'Psalms 46',exact:true}).waitFor();
@@ -71,6 +77,12 @@ await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
 await context.setOffline(true);
 await page.reload();
 await page.getByRole('heading',{name:'A little closer, every day.'}).waitFor();
+for(const tab of ['Bible','Apps','Saved','Plans','Prayer','Today']) {
+ await page.locator(page.viewportSize().width <= 800 ? '.mobile-nav' : 'nav').getByRole('button',{name:new RegExp(tab)}).click();
+ for(const text of ['Online','Offline reading ready','Offline readiness']) assert.equal(await page.getByText(text,{exact:true}).count(),0);
+ assert.equal(await page.locator('.offline-status').count(),0);
+}
+
 await page.locator('.mobile-nav').getByRole('button',{name:'Bible',exact:true}).click();
 await page.getByRole('heading',{name:'Genesis 2',exact:true}).waitFor();
 assert.deepEqual(errors,[]);

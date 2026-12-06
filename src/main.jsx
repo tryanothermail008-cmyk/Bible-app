@@ -425,9 +425,7 @@ function App() {
             <span className="avatar">Y</span>
           </div>
         </header>
-        <div hidden aria-hidden="true">
-          <OfflineStatus />
-        </div>
+        <OfflineStatus />
         {error ? (
           <div className="empty">
             {error}

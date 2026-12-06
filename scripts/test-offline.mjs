@@ -1,3 +1,4 @@
+import {waitForOffline} from "./offline-test-helper.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "@playwright/test";
 import binary from "@sparticuz/chromium";
@@ -36,17 +37,14 @@ const page = await context.newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 await page.goto(process.env.TEST_URL || "http://localhost:4173");
-await page
-  .getByTestId("offline-state")
-  .getByText("Offline reading ready", { exact: true })
-  .waitFor({ timeout: 30000, state: "attached" });
+await waitForOffline(page);
 await page.waitForFunction(() => !!navigator.serviceWorker.controller);
 await context.setOffline(true);
 await page.reload();
 await page
   .getByRole("heading", { name: "A little closer, every day." })
   .waitFor();
-await page.getByText("You’re offline", { exact: true }).waitFor({state:"attached"});
+
 const nav = (name) =>
   page.locator(".mobile-nav").getByRole("button", { name, exact: true });
 await nav("Bible").click();
@@ -121,7 +119,7 @@ await page.evaluate(async () => {
   await cache.delete("/kjv.json");
   document.dispatchEvent(new Event("visibilitychange"));
 });
-await page.getByTestId("offline-state").getByText("Offline download incomplete",{exact:true}).waitFor({state:"attached"});
+
 async function repair() {
  return page.evaluate(()=>new Promise((resolve,reject)=>{
    const channel=new MessageChannel();const timer=setTimeout(()=>reject(Error('Repair timed out')),30000);

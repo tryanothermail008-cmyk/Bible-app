@@ -1,3 +1,4 @@
+import {waitForOffline} from "./offline-test-helper.mjs";
 import { chromium } from "@playwright/test";
 import binary from "@sparticuz/chromium";
 import { inflate } from "../node_modules/@sparticuz/chromium/build/lambdafs.js";
@@ -107,10 +108,7 @@ try {
     .click();
   const file = await downloadPromise;
   assert.match(await readFile(await file.path(), "utf8"), /T081500/);
-  await page
-    .getByTestId("offline-state")
-    .getByText("Offline reading ready", { exact: true })
-    .waitFor({ state: "attached" });
+  await waitForOffline(page);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await context.setOffline(true);
   await page.reload();
@@ -162,10 +160,7 @@ try {
   restore.on("dialog", (d) => d.accept());
   restore.on("pageerror", (e) => errors.push(e.message));
   await restore.goto(process.env.APP_URL || "http://localhost:4173");
-  await restore
-    .getByTestId("offline-state")
-    .getByText("Offline reading ready", { exact: true })
-    .waitFor({ state: "attached" });
+  await waitForOffline(restore);
   await restore.waitForFunction(() => !!navigator.serviceWorker.controller);
   await second.setOffline(true);
   await restore
