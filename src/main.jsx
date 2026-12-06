@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import "./style.css";
 import StudyLibrary from "./StudyLibrary";
+import Calendar from "./Calendar";
 import BibleJourney from "./BibleJourney";
 import Messages from "./Messages";
 import InstallApp from "./InstallApp";
@@ -439,6 +440,8 @@ function App() {
               visible={tab === "Messages"}
               onRecordingChange={setRecordingActive}
             />
+            <Calendar onShow={()=>setTab("Calendar")} visible={tab === "Calendar"} library={library} onRead={(b,c,id,focus)=>{setTranslationId(id);open(b,c,focus);}} />
+            {(tab === "Today" || tab === "Apps") && <button className="outline" onClick={()=>setTab("Calendar")}>Open calendar</button>}
             {tab === "Today" && (
               <>
                 <div className="greeting">

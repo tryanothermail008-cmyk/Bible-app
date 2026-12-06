@@ -1,3 +1,4 @@
+import { validCalendar } from "./calendar.js";
 import { availableTranslationIds } from "./translations.js";
 import { validReadingPositions } from "./reading-positions.js";
 import { validComfortSettings } from "./reading-comfort.js";
@@ -12,6 +13,7 @@ import {
 export const AUDIO_LIMIT = 20 * 1024 * 1024,
   FILE_LIMIT = 40 * 1024 * 1024;
 const keys = [
+  "calendar",
   "readingPositions",
   "hymns",
   "saved",
@@ -104,6 +106,7 @@ export function validateBackup(input, library) {
   )
     fail();
   const d = input.data;
+  if(d.calendar !== undefined && !validCalendar(d.calendar)) fail();
   if (
     d.readingPositions !== undefined &&
     !validReadingPositions(d.readingPositions)

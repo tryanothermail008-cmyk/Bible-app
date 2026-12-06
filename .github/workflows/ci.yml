@@ -37,5 +37,6 @@ jobs:
           npm run test:messages
           npm run test:phase1
           npm run test:journey
+          npm run test:calendar
           npm run test:study
           npm run test:personal

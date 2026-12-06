@@ -21,7 +21,8 @@
     "test:crypto": "node scripts/test-backup-crypto.mjs",
     "test:search": "node scripts/test-local-search.mjs",
     "test:devotional": "node scripts/test-devotional.mjs",
-    "test:resources": "node scripts/test-reference-packs.mjs"
+    "test:resources": "node scripts/test-reference-packs.mjs",
+    "test:calendar": "node scripts/test-calendar.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

@@ -121,7 +121,7 @@ self.addEventListener("fetch", (event) => {
       } catch {
         return new Response(
           navigation
-            ? "Abide is not fully downloaded on this device. Connect once and use Offline readiness to prepare it."
+            ? "Abide is not fully downloaded on this device. Connect once and keep Abide open to download it."
             : "Offline resource unavailable. Reconnect to repair the offline download.",
           {
             status: 503,
@@ -131,4 +131,14 @@ self.addEventListener("fetch", (event) => {
       }
     })(),
   );
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({type:"window", includeUncontrolled:true});
+    const existing = windows.find(client => new URL(client.url).origin === self.location.origin);
+    if(existing) { await existing.focus(); existing.postMessage({type:"OPEN_CALENDAR"}); }
+    else await self.clients.openWindow("/?view=calendar");
+  })());
 });
