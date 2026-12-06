@@ -1,0 +1,92 @@
+[
+  {
+    "id": "henry",
+    "title": "Matthew Henry commentary",
+    "kind": "Commentary",
+    "count": 5344,
+    "bytes": 11364346,
+    "sha256": "ebcda62ad0ed5700e45c96bec2e259b6e29b4bae006d1ce4d583264655cddd40",
+    "source": "https://github.com/OpenChristianData/open-christian-data/tree/a09bef70799ca6bea6199e48fa4bd14c1d723a06/data/commentaries/matthew-henry/",
+    "notice": "Historical reference via Open Christian Data. 65 source files. Commentary coverage may be partial; original numbering retained. Not a verified complete print edition. See source notices before redistribution."
+  },
+  {
+    "id": "clarke",
+    "title": "Adam Clarke commentary",
+    "kind": "Commentary",
+    "count": 14194,
+    "bytes": 5063131,
+    "sha256": "0bdb71b23b8d0760ebab0929c3480931bb34a95de2a9288585921f3500c4f300",
+    "source": "https://github.com/OpenChristianData/open-christian-data/tree/a09bef70799ca6bea6199e48fa4bd14c1d723a06/data/commentaries/adam-clarke/",
+    "notice": "Historical reference via Open Christian Data. 57 source files. Commentary coverage may be partial; original numbering retained. Not a verified complete print edition. See source notices before redistribution."
+  },
+  {
+    "id": "barnes",
+    "title": "Barnes’ New Testament Notes",
+    "kind": "Commentary",
+    "count": 7437,
+    "bytes": 5138249,
+    "sha256": "14be14eb08c40b06980983b06c790ffdbc01e5db48935bbe386d8ec15fd8898c",
+    "source": "https://github.com/OpenChristianData/open-christian-data/tree/a09bef70799ca6bea6199e48fa4bd14c1d723a06/data/commentaries/barnes/",
+    "notice": "Historical reference via Open Christian Data. 27 source files. Commentary coverage may be partial; original numbering retained. Not a verified complete print edition. See source notices before redistribution."
+  },
+  {
+    "id": "wesley",
+    "title": "John Wesley’s Notes",
+    "kind": "Commentary",
+    "count": 18130,
+    "bytes": 1844778,
+    "sha256": "e32ed841f632a5b17ced85c521ee69f33c378977a944de4d7fb5f30b6087f894",
+    "source": "https://github.com/OpenChristianData/open-christian-data/tree/a09bef70799ca6bea6199e48fa4bd14c1d723a06/data/commentaries/wesley/",
+    "notice": "Historical reference via Open Christian Data. 64 source files. Commentary coverage may be partial; original numbering retained. Not a verified complete print edition. See source notices before redistribution."
+  },
+  {
+    "id": "easton",
+    "title": "Easton’s Bible Dictionary",
+    "kind": "Dictionary",
+    "count": 3963,
+    "bytes": 1009231,
+    "sha256": "a429cbadba3d59b3993558b3ff7fb6128bbe1239c8a2e26e95df3512a508124c",
+    "source": "https://github.com/OpenChristianData/open-christian-data/tree/a09bef70799ca6bea6199e48fa4bd14c1d723a06/data/reference/eastons-bible-dictionary.json",
+    "notice": "Historical reference via Open Christian Data. 1 source files. Commentary coverage may be partial; original numbering retained. Not a verified complete print edition. See source notices before redistribution."
+  },
+  {
+    "id": "smith",
+    "title": "Smith’s Bible Dictionary",
+    "kind": "Dictionary",
+    "count": 4560,
+    "bytes": 1072225,
+    "sha256": "64fe4b489ea73c4495c7334481d9bea083a5fc9911fcfc4514f9535247c56dd7",
+    "source": "https://github.com/OpenChristianData/open-christian-data/tree/a09bef70799ca6bea6199e48fa4bd14c1d723a06/data/reference/smiths-bible-dictionary.json",
+    "notice": "Historical reference via Open Christian Data. 1 source files. Commentary coverage may be partial; original numbering retained. Not a verified complete print edition. See source notices before redistribution."
+  },
+  {
+    "id": "nave",
+    "title": "Nave’s Topical Bible",
+    "kind": "Topics",
+    "count": 5322,
+    "bytes": 442666,
+    "sha256": "be845ec96923cec09e9f327226edfbddb874bdad8d2be583bc83f9c99caae0b7",
+    "source": "https://github.com/OpenChristianData/open-christian-data/tree/a09bef70799ca6bea6199e48fa4bd14c1d723a06/data/topical-reference/naves/naves-topical-bible.json",
+    "notice": "Historical reference via Open Christian Data. 1 source files. Commentary coverage may be partial; original numbering retained. Not a verified complete print edition. See source notices before redistribution."
+  },
+  {
+    "id": "strongs-greek",
+    "title": "Strong’s Greek Dictionary",
+    "kind": "Lexicon",
+    "count": 5523,
+    "bytes": 366800,
+    "sha256": "a889d2b574d1fe19da898f0639e00b07252168ae307cb5810f21d2f847d60aae",
+    "source": "https://github.com/openscriptures/strongs/blob/0acd2f251c2d35ff8db2dece4e0593979d3ac223/greek/strongs-greek-dictionary.js",
+    "notice": "Historical Strong’s definitions; digital edition © Open Scriptures, CC-BY-SA. Adapted to plain entries; same terms retained. No word-to-verse alignment included."
+  },
+  {
+    "id": "strongs-hebrew",
+    "title": "Strong’s Hebrew Dictionary",
+    "kind": "Lexicon",
+    "count": 8674,
+    "bytes": 566493,
+    "sha256": "1655ca6e9c824a333f88be7ad0593cccd6a2f47377e504e936b0336eb35b2315",
+    "source": "https://github.com/openscriptures/strongs/blob/0acd2f251c2d35ff8db2dece4e0593979d3ac223/hebrew/strongs-hebrew-dictionary.js",
+    "notice": "Historical Strong’s definitions; digital edition © Open Scriptures, CC-BY-SA. Adapted to plain entries; same terms retained. No word-to-verse alignment included."
+  }
+]

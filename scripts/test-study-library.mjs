@@ -58,7 +58,58 @@ try {
       .isVisible(),
     false,
   );
+  // Optional pack: download while online, then reopen from its own cache offline.
+  await page
+    .locator(".mobile-nav")
+    .getByRole("button", { name: "Apps", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Reference library", exact: true })
+    .click();
+  await page
+    .getByRole("button", {
+      name: "Download & open Strong’s Greek Dictionary",
+      exact: true,
+    })
+    .click();
+  await page.getByLabel("Search this resource", { exact: true }).fill("G26");
+  await page.getByRole("button", { name: "Find entries", exact: true }).click();
+  await page.getByRole("button", { name: /^G26 ·/ }).click();
+  assert.match(
+    await page.locator(".reference-library .search-full-text").innerText(),
+    /love/i,
+  );
+  await page
+    .getByRole("button", { name: "Back to entries", exact: false })
+    .click();
+  await page
+    .getByRole("button", { name: "All resources", exact: false })
+    .click();
   await context.setOffline(true);
+  await page
+    .getByRole("button", {
+      name: "Open Strong’s Greek Dictionary",
+      exact: true,
+    })
+    .click();
+  await page.getByLabel("Search this resource", { exact: true }).waitFor();
+  await page
+    .getByRole("button", { name: "All resources", exact: false })
+    .click();
+  await page
+    .getByRole("button", {
+      name: "Remove Strong’s Greek Dictionary",
+      exact: true,
+    })
+    .click();
+  await page
+    .getByRole("button", {
+      name: "Download & open Strong’s Greek Dictionary",
+      exact: true,
+    })
+    .waitFor();
+  await page.getByRole("button", { name: "HYMN", exact: true }).click();
+
   await page
     .locator(".mobile-nav")
     .getByRole("button", { name: "Apps", exact: true })
@@ -98,21 +149,46 @@ try {
     true,
   );
   await page.getByRole("button", { name: "HYMN", exact: true }).click();
-  await page.getByRole("button",{name:"Devotional builder",exact:true}).click();
-  await page.getByLabel("Session title",{exact:true}).fill("Quiet morning session");
-  await page.getByLabel("My devotional reflection",{exact:true}).fill("A private reflection for today");
-  await page.getByRole("button",{name:"Preview devotional",exact:true}).click();
-  await page.getByRole("button",{name:"Save session to notebooks",exact:true}).click();
-  await page.getByRole("button",{name:"Session saved",exact:true}).waitFor();
-  const sessions = await page.evaluate(()=>JSON.parse(localStorage.getItem('abide-notebooks')));
-  assert.equal(sessions.at(-1).folder,"Devotional sessions");
-  assert.match(sessions.at(-1).body,/A private reflection for today/);
-  await page.getByRole("button",{name:"Search everything",exact:true}).click();
-  await page.getByLabel("Search all local content",{exact:true}).fill("Quiet morning session");
-  await page.getByLabel("Search category",{exact:true}).selectOption("Notebooks");
-  await page.getByRole("button",{name:"Search this device",exact:true}).click();
-  await page.locator(".local-search-results button").filter({hasText:"Quiet morning session"}).waitFor();
-  await page.getByRole("button",{name:"HYMN",exact:true}).click();
+  await page
+    .getByRole("button", { name: "Devotional builder", exact: true })
+    .click();
+  await page
+    .getByLabel("Session title", { exact: true })
+    .fill("Quiet morning session");
+  await page
+    .getByLabel("My devotional reflection", { exact: true })
+    .fill("A private reflection for today");
+  await page
+    .getByRole("button", { name: "Preview devotional", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Save session to notebooks", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Session saved", exact: true })
+    .waitFor();
+  const sessions = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("abide-notebooks")),
+  );
+  assert.equal(sessions.at(-1).folder, "Devotional sessions");
+  assert.match(sessions.at(-1).body, /A private reflection for today/);
+  await page
+    .getByRole("button", { name: "Search everything", exact: true })
+    .click();
+  await page
+    .getByLabel("Search all local content", { exact: true })
+    .fill("Quiet morning session");
+  await page
+    .getByLabel("Search category", { exact: true })
+    .selectOption("Notebooks");
+  await page
+    .getByRole("button", { name: "Search this device", exact: true })
+    .click();
+  await page
+    .locator(".local-search-results button")
+    .filter({ hasText: "Quiet morning session" })
+    .waitFor();
+  await page.getByRole("button", { name: "HYMN", exact: true }).click();
   await page.getByLabel("Search hymns", { exact: true }).fill("wretch");
   await page
     .getByRole("button", { name: "Amazing Grace", exact: false })
@@ -213,11 +289,26 @@ try {
   );
   await page.getByRole("button", { name: "Commentary", exact: true }).click();
   await page.getByLabel("Search commentary", { exact: true }).fill("grace");
-  await page.getByRole("button", {name:"Grace and a life of good works",exact:false}).click();
-  assert.equal(await page.getByLabel("Search commentary",{exact:true}).count(),0);
-  await page.getByRole("button",{name:"Back to commentary",exact:false}).click();
-  assert.equal(await page.getByLabel("Search commentary",{exact:true}).inputValue(),"grace");
-  await page.getByRole("button",{name:"Continue commentary:",exact:false}).click();
+  await page
+    .getByRole("button", {
+      name: "Grace and a life of good works",
+      exact: false,
+    })
+    .click();
+  assert.equal(
+    await page.getByLabel("Search commentary", { exact: true }).count(),
+    0,
+  );
+  await page
+    .getByRole("button", { name: "Back to commentary", exact: false })
+    .click();
+  assert.equal(
+    await page.getByLabel("Search commentary", { exact: true }).inputValue(),
+    "grace",
+  );
+  await page
+    .getByRole("button", { name: "Continue commentary:", exact: false })
+    .click();
   assert.equal(await page.locator(".commentary-reader").count(), 1);
   await page
     .getByRole("button", {

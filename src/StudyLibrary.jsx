@@ -1,3 +1,4 @@
+import ReferenceLibrary from "./ReferenceLibrary";
 import DevotionalBuilder from "./DevotionalBuilder";
 import LocalSearch from "./LocalSearch";
 import { loadHymnPreferences } from "./hymn-preferences";
@@ -137,6 +138,7 @@ export default function StudyLibrary({ library, onRead }) {
           "Devotional builder",
           "Concordance",
           "Commentary",
+          "Reference library",
           "Documentary",
           "Personal library",
         ].map((name) => (
@@ -424,6 +426,7 @@ export default function StudyLibrary({ library, onRead }) {
       {view === "Search everything" && (
         <LocalSearch library={library} onRead={onRead} />
       )}
+      {view === "Reference library" && <ReferenceLibrary />}
       {view === "Commentary" && <Commentary onRead={onRead} />}
       {view === "Concordance" && (
         <>

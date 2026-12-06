@@ -102,3 +102,7 @@
 .devotional-builder { max-width:var(--reading-width); margin:20px auto; }
 .devotional-builder label { display:block; margin:16px 0 8px; }
 .devotional-builder input,.devotional-builder select { width:100%; padding:12px; color:inherit; background:var(--paper); border:1px solid var(--line); border-radius:6px; }
+.reference-library .saved-card { margin:16px 0; }
+.reference-library input { width:100%; padding:12px; background:var(--paper); color:inherit; border:1px solid var(--line); margin:12px 0; }
+.reference-library .search-full-text { max-width:var(--reading-width); margin:20px auto; }
+.reference-notices { white-space:pre-wrap; overflow-wrap:anywhere; max-height:400px; overflow:auto; font:13px/1.6 system-ui,sans-serif; }
