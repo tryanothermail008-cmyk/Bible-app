@@ -1,3 +1,4 @@
+import { availableTranslationIds } from "./translations.js";
 import React, { useState, useRef, useEffect } from "react";
 import { hymns } from "./hymns";
 import { commentary } from "./Commentary";
@@ -151,7 +152,7 @@ export default function LocalSearch({ library, onRead }) {
             setEdition(e.target.value);
           }}
         >
-          {["asv", "kjv", "oycb"].map((id) => (
+          {availableTranslationIds.map((id) => (
             <option value={id} key={id}>
               {id.toUpperCase()}
             </option>

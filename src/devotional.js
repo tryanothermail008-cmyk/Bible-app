@@ -1,3 +1,4 @@
+import { availableTranslationIds } from "./translations.js";
 import { parseReference } from "./references.js";
 export function composeDevotional(
   { title, reference, edition, reflection, prayer, hymn },
@@ -5,7 +6,7 @@ export function composeDevotional(
 ) {
   if (!title.trim() || title.length > 200)
     throw Error("Enter a title of up to 200 characters.");
-  if (!["asv", "kjv", "oycb"].includes(edition))
+  if (!availableTranslationIds.includes(edition))
     throw Error("Choose a bundled Bible edition.");
   if (reflection.length > 8000 || prayer.length > 8000)
     throw Error("Reflection and prayer must each be under 8,000 characters.");

@@ -1,3 +1,4 @@
+import { availableTranslationIds } from "./translations.js";
 import { validReadingPositions } from "./reading-positions.js";
 import { validComfortSettings } from "./reading-comfort.js";
 import { validHymnPreferences } from "./hymn-preferences.js";
@@ -41,7 +42,7 @@ function safeTree(value, depth = 0) {
 function reference(v, library) {
   return (
     object(v) &&
-    ["asv", "kjv", "oycb"].includes(v.translation || "asv") &&
+    availableTranslationIds.includes(v.translation || "asv") &&
     integer(v.b, 0, 65) &&
     integer(v.c, 0, library[v.translation || "asv"][v.b].chapters.length - 1) &&
     integer(
@@ -181,7 +182,7 @@ export function validateBackup(input, library) {
     fail();
   if (
     d.translation !== undefined &&
-    !["asv", "kjv", "oycb"].includes(d.translation)
+    !availableTranslationIds.includes(d.translation)
   )
     fail();
   if (

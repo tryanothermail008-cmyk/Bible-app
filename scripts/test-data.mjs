@@ -28,3 +28,12 @@ assert.ok(oycb[0].chapters[30][54]); // Reject the truncated parallel-corpus can
 assert.equal(oycb[63].chapters[0].length,15); // Preserve source's 3 John numbering.
 assert.ok(oycb.some(b=>b.chapters.some(c=>c.includes('')))); // Omitted verses remain gaps.
 console.log('PASS: KJV + OYCB structure, supplied verse counts, known passages, diacritics and numbering gaps.');
+
+for(const id of ['bsb','darby','ylt']) {
+ const edition=JSON.parse(readFileSync(new URL('../public/'+id+'.json',import.meta.url)));
+ assert.equal(edition.length,66);
+ assert.equal(edition.reduce((n,b)=>n+b.chapters.length,0),1189);
+ for(let b=0;b<66;b++) {assert.equal(edition[b].name,books[b].name);assert.equal(edition[b].chapters.length,books[b].chapters.length);for(const c of edition[b].chapters)for(const v of c)assert.equal(typeof v,'string');}
+ assert.ok(edition[42].chapters[2][15].length>40);
+}
+console.log('PASS: BSB/Darby/YLT book ordering, chapter coverage and verse text.');

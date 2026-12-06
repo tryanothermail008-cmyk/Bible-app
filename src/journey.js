@@ -1,3 +1,4 @@
+import { availableTranslationIds } from "./translations.js";
 const DAY = 86400000;
 export const localDate = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -173,7 +174,7 @@ export function validJourney(s, bible) {
     s.version !== 1 ||
     !validDate(s.start) ||
     !["daily", "six"].includes(s.mode) ||
-    !["asv", "kjv", "oycb"].includes(s.translation) ||
+    !availableTranslationIds.includes(s.translation) ||
     !s.marks ||
     Array.isArray(s.marks) ||
     typeof s.marks !== "object"

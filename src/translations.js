@@ -9,6 +9,48 @@ const bebliaFiles = {
 };
 export const translations = [
   {
+    id: "bsb",
+    code: "BSB",
+    name: "Berean Standard Bible",
+    language: "English",
+    speech: "en",
+    file: "/bsb.json",
+    available: true,
+    credit:
+      "Text dedicated to the public domain by its publisher, 30 April 2023.",
+    details:
+      "66 books. Pinned Scrollmapper source; original verse numbers retained, including gaps.",
+    license: "/licenses/additional-translations.txt",
+  },
+  {
+    id: "darby",
+    code: "DARBY",
+    name: "Darby Translation",
+    language: "English",
+    speech: "en",
+    file: "/darby.json",
+    available: true,
+    credit:
+      "Historical Darby Bible (1889), public-domain source text; territorial rights may vary.",
+    details:
+      "66 books. Pinned Scrollmapper source; original verse numbers retained, including gaps.",
+    license: "/licenses/additional-translations.txt",
+  },
+  {
+    id: "ylt",
+    code: "YLT",
+    name: "Young’s Literal Translation",
+    language: "English",
+    speech: "en",
+    file: "/ylt.json",
+    available: true,
+    credit:
+      "Historical 1898 edition, public-domain source text; territorial rights may vary.",
+    details:
+      "66 books. Pinned Scrollmapper source; original verse numbers retained, including gaps.",
+    license: "/licenses/additional-translations.txt",
+  },
+  {
     id: "asv",
     code: "ASV",
     name: "American Standard Version",
@@ -96,7 +138,8 @@ export const translations = [
 });
 export function getTranslation(id) {
   return (
-    translations.find((t) => t.id === id && t.available) || translations[0]
+    translations.find((t) => t.id === id && t.available) ||
+    translations.find((t) => t.id === "asv")
   );
 }
 export function verseKey(id, b, c, v) {
@@ -115,3 +158,7 @@ export function verseText(text) {
     "This verse is not supplied in this edition. No text has been substituted."
   );
 }
+
+export const availableTranslationIds = translations
+  .filter((t) => t.available)
+  .map((t) => t.id);

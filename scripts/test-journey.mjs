@@ -13,7 +13,7 @@ import {
 } from "../src/journey.js";
 import { validateBackup } from "../src/backup.js";
 const library = Object.fromEntries(
-  ["asv", "kjv", "oycb"].map((id) => [
+  ["asv", "kjv", "oycb", "bsb", "darby", "ylt"].map((id) => [
     id,
     JSON.parse(readFileSync(`public/${id}.json`)),
   ]),
@@ -104,5 +104,5 @@ assert.throws(() =>
 );
 assert.deepEqual(balance([], 3), [[], [], []]);
 console.log(
-  "PASS: 3 editions × 2 schedules, 2378 unique chapters, round deadlines, 364/312 reading days, portions, all daily quiz samples, catch-up, dates, calendar, progress validation and backup.",
+  "PASS: 6 editions × 2 schedules, 2378 unique chapters, round deadlines, 364/312 reading days, portions, all daily quiz samples, catch-up, dates, calendar, progress validation and backup.",
 );

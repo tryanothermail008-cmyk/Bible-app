@@ -1,3 +1,4 @@
+import { translations } from "./translations.js";
 import React, { useEffect, useMemo, useState } from "react";
 import { useSaved } from "./local-state";
 import {
@@ -204,9 +205,13 @@ export default function BibleJourney({ library, onRead }) {
               value={edition}
               onChange={(e) => setEdition(e.target.value)}
             >
-              <option value="asv">ASV</option>
-              <option value="kjv">KJV</option>
-              <option value="oycb">OYCB · Open Yoruba</option>
+              {translations
+                .filter((t) => t.available)
+                .map((t) => (
+                  <option value={t.id} key={t.id}>
+                    {t.code}
+                  </option>
+                ))}
             </select>
           </label>
           <button className="primary" type="submit">

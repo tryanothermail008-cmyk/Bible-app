@@ -664,6 +664,28 @@ function App() {
                       </option>
                     ))}
                   </select>
+                  <select
+                    aria-label="Verse"
+                    value={
+                      passage && passage.b === bi && passage.c === ci
+                        ? passage.v
+                        : ""
+                    }
+                    onChange={(e) => {
+                      if (e.target.value === "") return;
+                      const v = Number(e.target.value);
+                      setCompare(false);
+                      open(bi, ci, { b: bi, c: ci, v, endC: ci, endV: v });
+                    }}
+                  >
+                    <option value="">Go to verse…</option>
+                    {chapter.map((text, v) => (
+                      <option value={v} key={v} disabled={!text}>
+                        Verse {v + 1}
+                        {!text ? " (not present)" : ""}
+                      </option>
+                    ))}
+                  </select>
                   <button
                     className="translation translation-chooser"
                     aria-label="Choose translation"

@@ -2,6 +2,10 @@ const CACHE = "abide-v5";
 const INDEX = "/__abide_offline_index__";
 const BASE = [
   "/asv.json",
+  "/bsb.json",
+  "/darby.json",
+  "/ylt.json",
+  "/licenses/additional-translations.txt",
   "/kjv.json",
   "/oycb.json",
   "/licenses/oycb.txt",

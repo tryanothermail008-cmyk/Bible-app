@@ -1,3 +1,4 @@
+import { availableTranslationIds } from "./translations.js";
 import React, { useState } from "react";
 import { hymns } from "./hymns";
 import { composeDevotional } from "./devotional";
@@ -102,7 +103,7 @@ export default function DevotionalBuilder({ library }) {
             value={edition}
             onChange={(e) => setEdition(e.target.value)}
           >
-            {["asv", "kjv", "oycb"].map((id) => (
+            {availableTranslationIds.map((id) => (
               <option key={id} value={id}>
                 {id.toUpperCase()}
               </option>
